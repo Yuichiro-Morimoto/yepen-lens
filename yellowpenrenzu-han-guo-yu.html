@@ -1,0 +1,1433 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>イエペンレンズ 韓国語 — 勉強しながら翻訳できるレンズ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+KR:wght@400;600;700;900&display=swap" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<style>
+  :root{
+    --bg:#fffdf4; --surface:#ffffff; --surface2:#fff6d8;
+    --ink:#1c1a10; --ink2:#5c573f; --line:#e7dfc2;
+    --yellow:#ffd21f; --yellow-deep:#f5b800; --yellow-soft:#ffedb0;
+    --blue:#01a1dd; --blue-deep:#0b6fa8;
+    --cho:#0b6fa8; --cho-bg:#e2f3fc;
+    --jung:#b97e00; --jung-bg:#fff0bd;
+    --jong:#7a3ea8; --jong-bg:#f0e6fa;
+    --good:#1e7d46; --bad:#c22e2e;
+    --radius:14px;
+    --shadow:0 2px 10px rgba(90,75,0,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#16150e; --surface:#201e14; --surface2:#2a2716;
+      --ink:#f5efdb; --ink2:#bdb69a; --line:#3d3925;
+      --yellow:#ffd83d; --yellow-deep:#ffd83d; --yellow-soft:#4a3f10;
+      --cho:#6ec7ee; --cho-bg:#12303f;
+      --jung:#ffcf5c; --jung-bg:#40350c;
+      --jong:#c9a6ee; --jong-bg:#2e2044;
+      --shadow:0 2px 10px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",system-ui,sans-serif;
+    line-height:1.65;font-size:16px}
+  .kr{font-family:"Noto Sans KR","Zen Kaku Gothic New",sans-serif}
+  button,[role="button"],select,summary,input:not([type="checkbox"]){min-height:2.75rem}
+  button{font:inherit;cursor:pointer}
+  a{min-height:44px}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 18px 72px}
+
+  .hero{padding:38px 0 8px}
+  .brandline{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .penmark{width:40px;height:40px;flex:none}
+  .brandname{font-weight:900;font-size:15px;letter-spacing:.14em}
+  .brandname small{display:block;letter-spacing:.02em;font-weight:700;color:var(--ink2);font-size:11px}
+  .posline{display:inline-block;margin-top:16px;background:var(--ink);color:var(--bg);font-weight:900;font-size:13px;letter-spacing:.06em;padding:5px 13px;border-radius:999px}
+  h1{font-size:clamp(30px,6vw,52px);line-height:1.18;font-weight:900;margin:14px 0 6px;letter-spacing:.01em}
+  h1 .hl{background:linear-gradient(transparent 58%, var(--yellow) 58%, var(--yellow) 94%, transparent 94%);padding:0 .08em}
+  .lede{font-size:clamp(15px,2.6vw,18px);color:var(--ink2);max-width:42em;margin:8px 0 0}
+  .lede b{color:var(--ink)}
+  .hero-demo{margin:22px 0 6px;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);
+    padding:18px 18px 14px;box-shadow:var(--shadow)}
+  .hero-demo .kr-big{font-size:clamp(34px,7vw,54px);font-weight:900;line-height:1.35;letter-spacing:.02em}
+  .hero-demo .ro{font-size:15px;color:var(--ink2);margin-top:2px}
+  .hero-demo .ro b{color:var(--ink)}
+  .charrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .chip{display:inline-flex;flex-direction:column;align-items:center;min-width:64px;padding:7px 10px 6px;border-radius:10px;border:1.5px solid}
+  .chip .c{font-family:"Noto Sans KR",sans-serif;font-size:30px;font-weight:700;line-height:1.15}
+  .chip .t{font-size:12px;font-weight:700;letter-spacing:.04em}
+  .chip .s{font-size:14px;font-weight:700;color:var(--ink2)}
+  .chip.cho{border-color:var(--cho);background:var(--cho-bg)} .chip.cho .t{color:var(--cho)}
+  .chip.jung{border-color:var(--jung);background:var(--jung-bg)} .chip.jung .t{color:var(--jung)}
+  .chip.jong{border-color:var(--jong);background:var(--jong-bg)} .chip.jong .t{color:var(--jong)}
+  .chip.other{border-color:var(--line);background:var(--surface2)} .chip.other .t{color:var(--ink2)}
+  .sylblock{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .sylcard{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--surface2);min-width:132px}
+  .sylcard .sb-kr{font-family:"Noto Sans KR",sans-serif;font-size:36px;font-weight:900;line-height:1.2}
+  .sylcard .sb-ro{font-size:15px;font-weight:700;color:var(--cho)}
+  .sylcard .sb-jamo{font-size:16px;font-weight:700;line-height:1.55;color:var(--ink2)}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink2);margin-top:12px}
+  .legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  .legend .l-cho::before{background:var(--cho)} .legend .l-jung::before{background:var(--jung)} .legend .l-jong::before{background:var(--jong)}
+  .navchips{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 0}
+  .navchips a{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border-radius:999px;
+    border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;background:var(--surface)}
+  .navchips a.primary{background:var(--yellow);border-color:var(--yellow-deep);color:#241d00}
+  @media (prefers-color-scheme: dark){ .navchips a.primary{color:#241d00} }
+
+  section{margin-top:52px}
+  .sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  .sec-no{font-weight:900;font-size:13px;letter-spacing:.1em;background:var(--ink);color:var(--bg);
+    padding:3px 10px;border-radius:6px}
+  h2{font-size:clamp(22px,4.4vw,30px);font-weight:900;margin:0}
+  .sec-sub{color:var(--ink2);margin:4px 0 18px;max-width:44em}
+
+  .layerbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .layerbar .lb-label{font-size:13px;font-weight:700;color:var(--ink2)}
+  .layer-btn{border:1.5px solid var(--line);background:var(--surface);color:var(--ink2);border-radius:999px;
+    padding:6px 16px;font-weight:700;font-size:14px;min-height:44px}
+  .layer-btn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .scene-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+  .scene-tab{border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 6px;
+    font-weight:700;font-size:14px;color:var(--ink2);min-height:52px}
+  .scene-tab[aria-selected="true"]{border-color:var(--yellow-deep);background:var(--surface2);color:var(--ink);
+    box-shadow:inset 0 -4px 0 var(--yellow)}
+  .scene-tab .kr{display:block;font-size:13px;font-weight:700}
+  @media (max-width:560px){ .scene-tabs{grid-template-columns:repeat(2,1fr)} }
+
+  .lensframe{position:relative;border-radius:18px;padding:26px 18px 20px;overflow:hidden;box-shadow:var(--shadow)}
+  .lensframe::before,.lensframe::after,
+  .lens-corner::before,.lens-corner::after{content:"";position:absolute;width:34px;height:34px;pointer-events:none}
+  .lensframe::before{top:10px;left:10px;border-top:4px solid rgba(255,255,255,.9);border-left:4px solid rgba(255,255,255,.9);border-radius:8px 0 0 0}
+  .lensframe::after{top:10px;right:10px;border-top:4px solid rgba(255,255,255,.9);border-right:4px solid rgba(255,255,255,.9);border-radius:0 8px 0 0}
+  .lens-corner::before{bottom:10px;left:10px;border-bottom:4px solid rgba(255,255,255,.9);border-left:4px solid rgba(255,255,255,.9);border-radius:0 0 0 8px}
+  .lens-corner::after{bottom:10px;right:10px;border-bottom:4px solid rgba(255,255,255,.9);border-right:4px solid rgba(255,255,255,.9);border-radius:0 0 8px 0}
+  .scene-food{background:linear-gradient(180deg,#b3391f 0 54px,#fdf3e3 54px)}
+  .scene-subway{background:linear-gradient(180deg,#0d4d8f 0 54px,#e8f1f9 54px)}
+  .scene-market{background:linear-gradient(180deg,#1e6b3a 0 54px,#eef7e6 54px)}
+  .scene-street{background:linear-gradient(180deg,#33302a 0 54px,#f3efe4 54px)}
+  @media (prefers-color-scheme: dark){
+    .scene-food{background:linear-gradient(180deg,#7e2812 0 54px,#2b2118 54px)}
+    .scene-subway{background:linear-gradient(180deg,#0a3a68 0 54px,#16222e 54px)}
+    .scene-market{background:linear-gradient(180deg,#144d27 0 54px,#1a2617 54px)}
+    .scene-street{background:linear-gradient(180deg,#171512 0 54px,#26231c 54px)}
+  }
+  .scene-title{color:#fff;font-weight:900;font-size:15px;letter-spacing:.06em;height:30px;display:flex;align-items:center;gap:8px}
+  .scene-title .kr{font-weight:700;opacity:.85;font-size:14px}
+  .signs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+  @media (max-width:560px){ .signs{grid-template-columns:1fr} }
+  .sign{position:relative;text-align:left;border:2px solid rgba(30,25,5,.16);background:#fffef9;color:#221f14;
+    border-radius:10px;padding:14px 14px 10px;box-shadow:0 3px 0 rgba(30,25,5,.18);width:100%}
+  @media (prefers-color-scheme: dark){ .sign{background:#efe9d6} }
+  .sign .s-kr{font-family:"Noto Sans KR",sans-serif;font-size:clamp(26px,5vw,34px);font-weight:900;line-height:1.3;display:block}
+  .sign .s-ro{display:block;font-size:13.5px;font-weight:700;color:#0b6fa8;margin-top:1px}
+  .sign .s-imi{display:block;font-size:13.5px;color:#5c573f;margin-top:1px}
+  .sign .s-tag{position:absolute;top:8px;right:10px;font-size:10.5px;font-weight:900;letter-spacing:.08em;
+    background:var(--yellow);color:#241d00;border-radius:5px;padding:2px 7px}
+  .sign[aria-pressed="true"]{outline:3.5px solid var(--yellow-deep);outline-offset:1px}
+  .sign .layer-off{display:none}
+
+  .decomp{margin-top:16px;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:20px}
+  .decomp:empty{display:none}
+  .dc-top{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap}
+  .dc-word{font-size:clamp(38px,8vw,58px);font-weight:900;line-height:1.25}
+  .dc-meta{flex:1;min-width:200px}
+  .dc-ro{font-size:19px;font-weight:700}
+  .dc-imi{font-size:17px;margin-top:2px}
+  .dc-imi b{background:linear-gradient(transparent 62%, var(--yellow-soft) 62%)}
+  .speak-btn{border:1.5px solid var(--ink);background:var(--surface);color:var(--ink);border-radius:999px;
+    padding:6px 16px;font-weight:700;font-size:14px;min-height:44px}
+  .speak-btn:active{background:var(--yellow)}
+  .syls{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:stretch}
+  .syl{border:1.5px dashed var(--yellow-deep);border-radius:10px;padding:8px 12px;background:var(--surface2);text-align:center}
+  .syl .st{font-family:"Noto Sans KR",sans-serif;font-size:22px;font-weight:700;line-height:1.25;display:block}
+  .syl .sr{font-size:12.5px;font-weight:700;color:var(--cho);display:block}
+  .syl .sg{font-size:12.5px;color:var(--ink2);display:block}
+  .syl-join{align-self:center;font-weight:900;color:var(--ink2)}
+  .dc-note{margin-top:14px;font-size:14.5px;color:var(--ink2);border-top:1px solid var(--line);padding-top:12px}
+  .dc-note b{color:var(--ink)}
+  .dc-sec-label{font-size:12px;font-weight:900;letter-spacing:.1em;color:var(--ink2);margin-top:16px}
+
+  .lab{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+  .lab textarea{width:100%;font-family:"Noto Sans KR",sans-serif;font-size:24px;padding:12px 14px;border:1.5px solid var(--line);
+    border-radius:10px;background:var(--bg);color:var(--ink);min-height:64px;resize:vertical}
+  .lab .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+  .ex-chip{border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;
+    padding:6px 14px;font-size:15px;min-height:44px}
+  .ex-chip .kr{font-weight:700}
+  .ex-chip small{color:var(--ink2);font-size:12px;margin-left:4px}
+  .analyze-btn{background:var(--yellow);border:1.5px solid var(--yellow-deep);color:#241d00;font-weight:900;
+    border-radius:999px;padding:8px 22px;font-size:15px;min-height:48px}
+  .phrase-hit{margin-top:14px;background:var(--surface2);border-left:5px solid var(--yellow-deep);border-radius:0 10px 10px 0;padding:10px 14px}
+  .phrase-hit .pr{font-weight:700}
+  .lab-result{margin-top:6px}
+  .lab-result:empty{display:none}
+  .photo-zone{margin-top:22px;border-top:1px dashed var(--line);padding-top:18px}
+  .photo-frame{position:relative;border-radius:14px;background:var(--surface2);border:1.5px dashed var(--line);
+    min-height:180px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-top:10px}
+  .photo-frame img{width:100%;height:100%;object-fit:contain;display:block;max-height:380px;background:#191919}
+  .photo-frame .ph-empty{color:var(--ink2);font-size:14px;padding:34px 18px;text-align:center}
+  .file-btn{display:inline-flex;align-items:center;min-height:48px;padding:8px 20px;border-radius:999px;
+    border:1.5px solid var(--ink);background:var(--surface);font-weight:700;cursor:pointer;font-size:14.5px}
+  .photo-note{font-size:13px;color:var(--ink2);margin-top:8px}
+  .cam-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  .cam-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  .cam-controls[hidden]{display:none !important}
+  .cam-btn-secondary{border:1.5px solid var(--ink);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 18px;font-weight:700;font-size:14.5px;min-height:48px}
+  .cam-btn-capture{background:var(--ink);color:var(--bg);border:1.5px solid var(--ink);border-radius:999px;padding:8px 26px;font-weight:900;font-size:15px;min-height:48px}
+  .photo-frame video{width:100%;height:100%;object-fit:cover;display:block;max-height:380px;background:#111;aspect-ratio:4/3}
+  .photo-frame video[hidden],.photo-frame img[hidden]{display:none !important}
+  .cam-live{position:absolute;top:10px;left:10px;z-index:2;background:#c22e2e;color:#fff;font-size:11px;font-weight:900;letter-spacing:.08em;padding:4px 9px;border-radius:999px;display:inline-flex;align-items:center;gap:6px}
+  .cam-live::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;display:inline-block}
+  .cam-live[hidden]{display:none !important}
+  .cam-status{font-size:13px;color:var(--ink2)}
+  .cam-status.error{color:var(--bad);font-weight:700}
+  .shutter-ring{position:absolute;inset:0;pointer-events:none;border:2px solid rgba(255,255,255,0);border-radius:14px}
+  .photo-frame.capturing .shutter-ring{animation:shutter .28s ease}
+  @keyframes shutter{0%{border-color:rgba(255,255,255,.95);background:rgba(255,255,255,.55)}100%{border-color:rgba(255,255,255,0);background:transparent}}
+
+  .quiz{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+  .quiz-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .quiz-score{font-weight:900;font-size:14px;background:var(--surface2);border:1.5px solid var(--line);border-radius:999px;padding:5px 14px}
+  .quiz-q{text-align:center;padding:14px 0 4px}
+  .quiz-q .q-kr{font-size:clamp(40px,9vw,60px);font-weight:900;line-height:1.3}
+  .quiz-q .q-ro{color:var(--ink2);font-weight:700}
+  .quiz-q .q-ctx{font-size:13px;color:var(--ink2)}
+  .quiz-opts{display:grid;grid-template-columns:1fr;gap:9px;margin-top:14px}
+  @media (min-width:640px){ .quiz-opts{grid-template-columns:repeat(3,1fr)} }
+  .quiz-opt{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;
+    padding:12px;font-weight:700;font-size:15px;min-height:52px}
+  .quiz-opt.correct{border-color:var(--good);background:#e6f5ec;color:var(--good)}
+  .quiz-opt.wrong{border-color:var(--bad);background:#fdecec;color:var(--bad)}
+  @media (prefers-color-scheme: dark){
+    .quiz-opt.correct{background:#12301d}.quiz-opt.wrong{background:#3a1515}
+  }
+  .quiz-opt:disabled{cursor:default;opacity:.92}
+  .quiz-msg{min-height:1.7em;font-weight:700;margin-top:10px;text-align:center}
+  .quiz-next{display:block;margin:6px auto 0;background:var(--ink);color:var(--bg);border:none;border-radius:999px;
+    padding:8px 26px;font-weight:900;min-height:48px}
+  .quiz-next[hidden]{display:none}
+
+  .wb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:10px}
+  .wb{border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:13px 15px;text-align:left;width:100%;color:var(--ink)}
+  .wb .w-kr{font-family:"Noto Sans KR",sans-serif;font-size:24px;font-weight:900;display:block;line-height:1.3}
+  .wb .w-ro{font-size:13px;font-weight:700;color:var(--cho)}
+  .wb .w-imi{display:block;font-size:13.5px;color:var(--ink2);margin-top:2px}
+  .wb:active{border-color:var(--yellow-deep)}
+
+  .steps{display:grid;grid-template-columns:1fr;gap:10px}
+  @media (min-width:720px){ .steps{grid-template-columns:repeat(3,1fr)} }
+  .step{border:1.5px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:16px}
+  .step .n{font-weight:900;font-size:26px;color:var(--yellow-deep)}
+  .step h3{margin:4px 0 6px;font-size:16.5px}
+  .step p{margin:0;font-size:14px;color:var(--ink2)}
+  .tone-note{margin-top:14px;font-size:14px;color:var(--ink2);background:var(--surface2);border-radius:10px;padding:12px 15px}
+
+  .links-grid{display:grid;grid-template-columns:1fr;gap:10px}
+  @media (min-width:720px){ .links-grid{grid-template-columns:1fr 1fr} }
+  .link-card{border:1.5px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:16px 18px}
+  .link-card h3{margin:0 0 4px;font-size:16px}
+  .link-card p{margin:0 0 10px;font-size:14px;color:var(--ink2)}
+  .link-card a{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border-radius:999px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;background:var(--surface2);margin:0 6px 6px 0}
+  .link-card a.book{background:var(--yellow);border-color:var(--yellow-deep);color:#241d00}
+  .link-note{font-size:13px;color:var(--ink2);margin-top:10px}
+  section{scroll-margin-top:14px}
+  section.camera-top{margin-top:30px}
+  .lab .photo-zone.cam-first{border-top:none;margin-top:0;padding-top:0}
+  .camera-top .photo-frame{min-height:230px}
+  .lab-input-zone{margin-top:22px;border-top:1px dashed var(--line);padding-top:18px}
+  footer{margin-top:56px;border-top:1.5px solid var(--line);padding-top:18px;font-size:13.5px;color:var(--ink2)}
+  .foot-links{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin:12px 0 4px}
+  .foot-links .fl-label{font-weight:900;color:var(--ink)}
+  .foot-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--blue-deep);font-weight:700;font-size:13.5px}
+  .book-card{display:flex;gap:16px;align-items:flex-start;margin-top:20px;max-width:540px;
+    border:1.5px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:16px;box-shadow:var(--shadow)}
+  .book-card .book-cover{flex:none;line-height:0;min-height:0}
+  .book-card .book-cover img{width:88px;height:auto;display:block;border:1px solid var(--line);border-radius:4px}
+  .book-meta{min-width:0}
+  .book-label{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.1em;background:var(--ink);color:var(--bg);border-radius:5px;padding:2px 8px}
+  .book-meta h3{margin:6px 0 2px;font-size:16.5px;line-height:1.4;color:var(--ink)}
+  .book-meta p{margin:0;font-size:13.5px}
+  .book-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .book-links a{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border-radius:999px;
+    border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:700;font-size:13.5px;background:var(--surface2)}
+  .book-links a:first-child{background:var(--yellow);border-color:var(--yellow-deep);color:#241d00}
+  footer b{color:var(--ink)}
+  .ocr-zone{margin-top:18px;border:1.5px solid var(--yellow-deep);background:var(--surface2);border-radius:12px;padding:16px}
+  .ocr-badge{display:inline-block;background:var(--ink);color:var(--bg);font-size:11px;font-weight:900;letter-spacing:.06em;padding:3px 8px;border-radius:999px;vertical-align:2px;margin-left:6px}
+  .ocr-progress-wrap{margin-top:12px}
+  .ocr-progress-wrap[hidden]{display:none !important}
+  .ocr-progress-bar{height:10px;background:var(--line);border-radius:999px;overflow:hidden}
+  .ocr-progress-bar>div{height:100%;background:var(--yellow-deep);width:0%;transition:width .25s ease}
+  .ocr-progress-text{font-size:13px;color:var(--ink2);margin-top:6px}
+  .ocr-result{margin-top:12px;background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.6}
+  .ocr-result[hidden]{display:none !important}
+  .ocr-result .kr{font-size:19px;font-weight:700;line-height:1.5;word-break:keep-all}
+  #ocrBtn:disabled{opacity:.6;cursor:wait}
+  .crop-box{position:absolute;border:3px solid var(--yellow);border-radius:8px;box-shadow:0 0 0 9999px rgba(10,10,5,.45);cursor:move;touch-action:none;z-index:3;min-width:56px;min-height:40px}
+  .crop-box[hidden]{display:none !important}
+  .crop-box .crop-label{position:absolute;top:-26px;left:-3px;background:var(--ink);color:var(--bg);font-size:11.5px;font-weight:900;letter-spacing:.04em;padding:2px 9px;border-radius:999px;white-space:nowrap}
+  .crop-handle{position:absolute;width:26px;height:26px;border-radius:50%;background:var(--yellow);border:2.5px solid var(--ink);touch-action:none;z-index:4}
+  .crop-handle[data-h="nw"]{top:-13px;left:-13px;cursor:nwse-resize}
+  .crop-handle[data-h="ne"]{top:-13px;right:-13px;cursor:nesw-resize}
+  .crop-handle[data-h="sw"]{bottom:-13px;left:-13px;cursor:nesw-resize}
+  .crop-handle[data-h="se"]{bottom:-13px;right:-13px;cursor:nwse-resize}
+  .crop-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+  .crop-tools[hidden]{display:none !important}
+  .zoom-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+  .zoom-row[hidden]{display:none !important}
+  .zoom-row input[type="range"]{flex:1;min-width:140px;accent-color:var(--yellow-deep);min-height:44px}
+  .word-card{border:1.5px solid var(--line);border-radius:12px;background:var(--surface);padding:14px 16px;margin-top:12px;box-shadow:var(--shadow)}
+  .word-card .wc-top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .word-card .wc-kr{font-size:30px;font-weight:900;line-height:1.3}
+  .word-card .wc-ro{font-size:14.5px;font-weight:700;color:var(--cho)}
+  .word-card .wc-imi{font-size:15.5px;margin-top:2px}
+  .word-card .wc-imi.unknown{color:var(--ink2);font-size:14px}
+  .word-card .wc-imi.unknown b{color:var(--ink)}
+  .overall-box{margin-top:14px;border:1.5px solid var(--yellow-deep);background:var(--surface2);border-radius:12px;padding:14px 16px}
+  .overall-box .ob-label{font-size:12px;font-weight:900;letter-spacing:.08em;color:var(--ink2)}
+  .overall-box .ob-text{font-size:17px;font-weight:700;margin-top:2px}
+  .overall-box .ob-note{font-size:13px;color:var(--ink2);margin-top:4px}
+  /* Camera action dock: all primary actions sit directly under the camera frame
+     and stick to the bottom of the viewport while working in the camera area,
+     so the next button is always reachable without scrolling. */
+  .cam-dock{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;
+    background:var(--surface);border:2px solid var(--yellow-deep);border-radius:16px;
+    box-shadow:0 10px 28px rgba(60,50,0,.22);padding:10px;margin-top:10px}
+  .dock-main{display:flex;gap:8px;flex-wrap:wrap}
+  .dock-main button{flex:1 1 150px;justify-content:center;text-align:center}
+  .cam-dock button[hidden]{display:none !important}
+  .dock-sub{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .dock-sub button{flex:1 1 100px;min-height:44px;padding:6px 12px;font-size:13.5px}
+  .dock-status{display:block;font-size:13px;color:var(--ink2);margin-top:6px;line-height:1.5}
+  .dock-status:empty{display:none}
+  .cam-dock .ocr-progress-wrap{margin-top:8px}
+  .cam-more{margin-top:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface2);padding:2px 14px}
+  .cam-more summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:14px}
+  .cam-more p{font-size:13.5px;color:var(--ink2);margin:8px 0 12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="brandline">
+      <svg class="penmark" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="18" width="30" height="11" rx="5.5" fill="#ffd21f" stroke="#1c1a10" stroke-width="2.4"/><path d="M34 20.5 L45 23.5 L34 26.5 Z" fill="#fff3c4" stroke="#1c1a10" stroke-width="2.4" stroke-linejoin="round"/><path d="M41 22.6 L45 23.5 L41 24.4 Z" fill="#1c1a10"/></svg>
+      <div class="brandname">イエペンレンズ 韓国語</div>
+    </div>
+
+    <span class="posline">勉強しながら翻訳できるレンズ</span>
+    <h1>韓国の看板を、<span class="hl">分解して読む</span>レンズ。</h1>
+    <p class="lede">看板やメニューを撮ると、ハングルを<b>初声・中声・終声（パッチム）</b>にバラして、読みと意味を表示します。翻訳して終わりではなく、<b>分解しながら読む力がつく</b>のが YellowPen式。まずは下のカメラから。</p>
+
+    <nav class="navchips" aria-label="ページ内メニュー">
+      <a class="primary" href="#camera">カメラで撮る</a>
+      <a href="#lens">看板と単語帳</a>
+      <a href="#links">媒体リンク</a>
+    </nav>
+  </header>
+
+  <!-- ============ 01 CAMERA ============ -->
+  <section id="camera" class="camera-top">
+    <div class="sec-head"><span class="sec-no">01</span><h2>カメラで看板を撮る</h2></div>
+    <p class="sec-sub">看板にカメラを向けて撮り、すぐ下のボタンで読み取ります。写真は端末の外に送られません。</p>
+
+    <div class="lab">
+      <div class="photo-zone cam-first">
+        <p class="photo-note" style="margin-top:0">撮る → 黄色い枠で読みたい文字を絞る →「文字を読み取る」の順です。ボタンは映像のすぐ下にまとめてあります。</p>
+        <div class="photo-frame" id="photoFrame">
+          <span class="cam-live" id="camLive" hidden>LIVE</span>
+          <span class="shutter-ring" aria-hidden="true"></span>
+          <div class="ph-empty" id="phEmpty">ここにカメラ映像／写真が入ります<br><span style="font-size:12.5px">（食堂のメニュー、地下鉄の案内板、市場の値札…なんでも）</span></div>
+          <video id="camVideo" autoplay playsinline muted hidden></video>
+          <img id="photoImg" alt="撮影・選択した看板やメニューの写真" hidden />
+          <canvas id="camCanvas" hidden></canvas>
+          <div class="crop-box" id="cropBox" hidden>
+            <span class="crop-label">読み取り範囲 — ここだけ読み取ります</span>
+            <span class="crop-handle" data-h="nw" aria-hidden="true"></span>
+            <span class="crop-handle" data-h="ne" aria-hidden="true"></span>
+            <span class="crop-handle" data-h="sw" aria-hidden="true"></span>
+            <span class="crop-handle" data-h="se" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="zoom-row" id="zoomRow" hidden>
+          <label for="zoomRange" style="font-weight:700;font-size:14px">ズーム</label>
+          <input type="range" id="zoomRange" min="1" max="3" step="0.1" value="1" aria-label="カメラのズーム" />
+          <span class="cam-status" id="zoomStatus">1.0倍</span>
+        </div>
+        <div class="crop-tools" id="cropTools" hidden>
+          <button type="button" class="cam-btn-secondary" id="cropResetBtn">枠を写真全体に戻す</button>
+          <span class="cam-status">枠はドラッグで移動、四隅の丸でサイズ変更できます。</span>
+        </div>
+        <div class="cam-dock" id="camDock">
+          <div class="dock-main" id="camControls">
+            <button type="button" class="analyze-btn" id="camStartBtn">カメラを起動</button>
+            <button type="button" class="cam-btn-capture" id="camCaptureBtn" hidden>撮影する</button>
+            <button type="button" class="analyze-btn" id="ocrBtn" hidden>文字を読み取る</button>
+          </div>
+          <div class="dock-sub">
+            <button type="button" class="cam-btn-secondary" id="photoPickBtn">写真を選ぶ</button><input type="file" id="photoInput" accept="image/*" hidden />
+            <button type="button" class="cam-btn-secondary" id="camRetakeBtn" hidden>撮り直す</button>
+            <button type="button" class="cam-btn-secondary" id="camStopBtn" hidden>カメラを止める</button>
+          </div>
+          <span class="cam-status dock-status" id="camStatus" aria-live="polite"></span>
+          <span class="cam-status dock-status" id="ocrStatus" aria-live="polite"></span>
+          <div class="ocr-progress-wrap" id="ocrProgressWrap" hidden>
+            <div class="ocr-progress-bar" role="progressbar" aria-label="OCRの進捗" aria-valuemin="0" aria-valuemax="100"><div id="ocrProgressBar"></div></div>
+            <div class="ocr-progress-text" id="ocrProgressText">準備中… 0%</div>
+          </div>
+        </div>
+        <p class="photo-note" id="camHint">「カメラを起動」を押すと許可ダイアログが出ます。許可すると背面カメラが優先で起動します。</p>
+        <div class="ocr-result" id="ocrResult" hidden></div>
+        <details class="cam-more">
+          <summary>使い方・注意（タップで開く）</summary>
+          <p>撮った写真の上に出る<b>黄色い「読み取り範囲」の枠</b>は、ドラッグで移動、四隅の丸を引っ張ると大きさを変えられます。OCR（Tesseract.js・韓国語データ kor）は<b>枠の中だけ</b>を読み取り、結果は下の分解ラボに自動で入って、単語ごとの意味と全体の意味も表示されます。ライブ映像中はズームで寄ることもできます。</p>
+          <p>写真も映像も外部サーバーへは送らず、すべてこの端末のブラウザ内で処理します。初回だけ韓国語データの読み込みで数十秒〜1分ほどかかることがあります（2回目以降は速くなります）。</p>
+          <p>うまく読むコツ：明るい場所で、文字が大きく・まっすぐ写るように撮ると精度が上がります。装飾文字・ネオン・斜め撮り・手書きは Tesseract が苦手です。その場合は下の入力欄への手入力でも同じ分解ができます。</p>
+        </details>
+      </div>
+      <div class="lab-input-zone">
+      <label for="labInput" style="font-weight:700;font-size:14px">ハングルを入力</label>
+      <textarea id="labInput" class="kr" rows="2" lang="ko">김치찌개 주세요</textarea>
+      <div class="row">
+        <button class="analyze-btn" id="analyzeBtn">分解する</button>
+        <span style="font-size:13px;color:var(--ink2)">スペースで区切ると、単語ごとに意味も表示されます。</span>
+      </div>
+      <div id="phraseHit"></div>
+      <div class="lab-result" id="labResult"></div>
+      </div>
+    </div>
+  </section>
+
+    <div class="hero-demo" aria-label="分解の例：こんにちは">
+      <div class="kr kr-big">안녕하세요 <span style="font-size:.45em;color:var(--ink2);font-weight:700">＝ こんにちは</span></div>
+      <div class="ro"><b>annyeonghaseyo</b>（アンニョンハセヨ）— ハングルは1文字が必ず「初声＋中声＋終声」の組み合わせ。タイ語版と違い、韓国語は分解が完全にルール化できるので、知らない単語でも部品から読み下せます。</div>
+      <div class="sylblock" id="heroSyls"></div>
+      <div class="legend"><span class="l-cho">初声＝最初の子音</span><span class="l-jung">中声＝母音</span><span class="l-jong">終声＝パッチム（最後の子音）</span></div>
+    </div>
+
+  <!-- ============ 02 LENS ============ -->
+  <section id="lens">
+    <div class="sec-head"><span class="sec-no">02</span><h2>看板と単語帳の早見表</h2></div>
+    <p class="sec-sub">場面を選んで看板の単語をタップすると、下に分解カードが開きます。レンズの「レイヤー」で、読みと意味を表示するかどうかを切り替えられます。ここでは文字が正確に読めるよう看板を再現しています。実際の看板は、一番上のカメラで撮ってそのまま分解できます。看板の下には旅の単語帳（全16語）もまとめました。</p>
+
+    <div class="layerbar" role="group" aria-label="レンズのレイヤー">
+      <span class="lb-label">レイヤー：</span>
+      <button class="layer-btn" id="layerRo" aria-pressed="true">読み</button>
+      <button class="layer-btn" id="layerImi" aria-pressed="true">意味</button>
+    </div>
+
+    <div class="scene-tabs" role="tablist" aria-label="場面" id="sceneTabs"></div>
+    <div class="lensframe" id="lensFrame">
+      <span class="lens-corner" aria-hidden="true"></span>
+      <div class="scene-title" id="sceneTitle"></div>
+      <div class="signs" id="signs"></div>
+    </div>
+
+    <div class="decomp" id="decomp" aria-live="polite"></div>
+    <h3 style="margin:26px 0 4px;font-size:18px;font-weight:900">旅の単語帳（全16語）</h3>
+    <p class="sec-sub" style="margin-bottom:12px">上の看板で扱った16語の一覧です。タップすると分解カードで開きます。</p>
+    <div class="wb-grid" id="wbGrid"></div>
+  </section>
+
+  <!-- ============ HOW ============ -->
+  <section id="how">
+    <div class="sec-head"><span class="sec-no">03</span><h2>YellowPen式・分解の考え方</h2></div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>1文字＝3つの部品</h3><p>ハングルは初声（子音）＋中声（母音）＋終声（パッチム）の組み合わせでできています。김 は ㄱ（k）＋ㅣ（i）＋ㅁ（m）。部品の音を足せば、初めて見る文字でも読めます。</p></div>
+      <div class="step"><div class="n">2</div><h3>パッチムは「置く場所」で音が決まる</h3><p>終声のパッチムは代表音が決まっています。ㄱ・ㅋ・ㄲ は [k]、ㅅ・ㅈ・ㅊ・ㅌ・ㅎ は [t]、ㅂ・ㅍ は [p]。まずはこの3グループを押さえると一気に読めるようになります。</p></div>
+      <div class="step"><div class="n">3</div><h3>翻訳で終わらせず、読めるようになる</h3><p>このレンズは「勉強しながら翻訳できるレンズ」。意味を知るだけでなく、なぜそう読むのかを部品で確認するので、次に似た看板を見たときに自分で読めるようになります。</p></div>
+    </div>
+    <p class="tone-note">発音の注意：パッチムの後ろに母音が続くと音がつながります（連音）。たとえば 먹어요 は [머거요] のように聞こえます。入力欄ではまず「文字どおりの読み」を出し、旅メモで実際の発音変化を補います。この試作では、看板の再現表示・文字分解に加え、一番上のカメラで撮影した写真を Tesseract.js のOCR（韓国語 kor）で読み取る実験もできます。OCRは印刷された看板・メニュー向きで、装飾文字やネオンでは読み間違いも起きます——読み取ったあとは分解結果と見比べて、間違いを直しながら学ぶ使い方がおすすめです。</p>
+  </section>
+
+  <footer id="links">
+    <p><b>イエペンレンズ 韓国語 — 勉強しながら翻訳できるレンズ（試作版）</b> — 植物を撮ると名前が分かるアプリのように、看板を撮ると「読みと意味」が分かる——その語学版を目指しています。</p>
+    <p>韓国語版はタイ語版とは別アプリとして制作。ハングルの分解は Unicode の組み立て式で完全自動化しています。</p>
+
+    <nav class="foot-links" aria-label="YellowPenの媒体と書籍">
+      <span class="fl-label">YellowPenの媒体：</span>
+      <a href="https://www.youtube.com/@yellow_korean" target="_blank" rel="noopener">YouTube 韓国語 @yellow_korean</a>
+      <a href="https://www.instagram.com/yellow_.korean/" target="_blank" rel="noopener">Instagram 韓国語 @yellow_.korean</a>
+      <a href="https://www.facebook.com/61588524236734" target="_blank" rel="noopener">Facebook タイ語</a>
+      <a href="https://morimotoyuic.base.shop" target="_blank" rel="noopener">BASEショップ YellowPen</a>
+    </nav>
+    <div class="book-card">
+      <a class="book-cover" href="https://www.amazon.co.jp/dp/B0HSKHJCMD?tag=newplain01-22" target="_blank" rel="noopener" aria-label="『アルファベットで読むハングル — YellowPen式 韓国語入門』Kindle版を Amazon で見る">
+        <img src="data:image/jpeg;base64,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" width="400" height="565" alt="書籍『アルファベットで読むハングル — YellowPen式 韓国語入門』の表紙" loading="lazy" />
+      </a>
+      <div class="book-meta">
+        <span class="book-label">書籍</span>
+        <h3>アルファベットで読むハングル</h3>
+        <p>YellowPen式 韓国語入門 — このレンズの分解の考え方をまとめた本です。</p>
+        <div class="book-links">
+          <a href="https://www.amazon.co.jp/dp/B0HSKHJCMD?tag=newplain01-22" target="_blank" rel="noopener">Kindle版</a>
+          <a href="https://www.amazon.co.jp/dp/B0HSMBC3XR?tag=newplain01-22" target="_blank" rel="noopener">紙版</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+<script>
+/* ================= Hangul decomposition (Unicode formula) =================
+   Syllable code = 0xAC00 + (cho * 588) + (jung * 28) + jong
+   cho 0-18, jung 0-20, jong 0-27 (0 = no final) */
+var CHO = [
+  ['ㄱ','g','キヨク — 口の奥で g/k'],['ㄲ','kk','濃音 — つめて強く kk'],['ㄴ','n','ニウン — n'],
+  ['ㄷ','d','ティグッ — d/t'],['ㄸ','tt','濃音 — つめて強く tt'],['ㄹ','r / l','リウル — r/l'],
+  ['ㅁ','m','ミウム — m'],['ㅂ','b','ピウプ — b/p'],['ㅃ','pp','濃音 — つめて強く pp'],
+  ['ㅅ','s','シオッ — s'],['ㅆ','ss','濃音 — つめて強く ss'],['ㅇ','—（無音）','イウン — 音なし。母音だけの音節の頭に立つ'],
+  ['ㅈ','j','チウッ — j'],['ㅉ','jj','濃音 — つめて強く jj'],['ㅊ','ch','チウッ（有気）— ch'],
+  ['ㅋ','k','キウク — k'],['ㅌ','t','ティウッ — t'],['ㅍ','p','ピウプ（有気）— p'],['ㅎ','h','ヒウッ — h']
+];
+var JUNG = [
+  ['ㅏ','a','ア'],['ㅐ','ae','エに近い ae'],['ㅑ','ya','ヤ'],['ㅒ','yae','イェに近い yae'],
+  ['ㅓ','eo','口を大きく開ける オ（eo）'],['ㅔ','e','エ'],['ㅕ','yeo','ヨ（yeo）'],['ㅖ','ye','イェ'],
+  ['ㅗ','o','オ'],['ㅘ','wa','ワ'],['ㅙ','wae','ウェ'],['ㅚ','oe','ウェに近い oe'],
+  ['ㅛ','yo','ヨ'],['ㅜ','u','ウ'],['ㅝ','wo','ウォ'],['ㅞ','we','ウェ'],
+  ['ㅟ','wi','ウィ'],['ㅠ','yu','ユ'],['ㅡ','eu','口を横に引く ウ（eu）'],['ㅢ','ui','ウィに近い ui'],['ㅣ','i','イ']
+];
+var JONG = [
+  null,
+  ['ㄱ','k','[k] で止める'],['ㄲ','k','[k] で止める'],['ㄳ','k','[k] で止める'],
+  ['ㄴ','n','[n]'],['ㄵ','n','[n]'],['ㄶ','n','[n]'],
+  ['ㄷ','t','[t] で止める'],['ㄹ','l','[l]'],
+  ['ㄺ','k','[k]'],['ㄻ','m','[m]'],['ㄼ','l','[l]'],['ㄽ','l','[l]'],['ㄾ','l','[l]'],['ㄿ','p','[p]'],['ㅀ','l','[l]'],
+  ['ㅁ','m','[m]'],['ㅂ','p','[p] で止める'],['ㅄ','p','[p] で止める'],
+  ['ㅅ','t','[t] で止める'],['ㅆ','t','[t] で止める'],['ㅇ','ng','[ng] — 鼻に抜ける'],
+  ['ㅈ','t','[t] で止める'],['ㅊ','t','[t] で止める'],['ㅋ','k','[k]'],['ㅌ','t','[t] で止める'],['ㅍ','p','[p] で止める'],['ㅎ','t','[t] で止める']
+];
+function decomposeChar(ch){
+  var code = ch.charCodeAt(0);
+  if (code < 0xAC00 || code > 0xD7A3) return null;
+  var n = code - 0xAC00;
+  var jong = n % 28;
+  var jung = Math.floor((n - jong) / 28) % 21;
+  var cho = Math.floor(n / 588);
+  return {cho:cho, jung:jung, jong:jong};
+}
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+/* 「ㄱ=g」の形でジャモにアルファベット読みを添える（ㅇ初声は無音なので注記のみ） */
+function jamoEqLabel(ro){ return ro.charAt(0)==='—' ? '（無音）' : '='+ro; }
+function jamoChipsForChar(ch){
+  var d = decomposeChar(ch);
+  if(!d){
+    if(/\s/.test(ch)) return '';
+    return '<span class="chip other"><span class="c">'+esc(ch)+'</span><span class="t">記号など</span><span class="s">—</span></span>';
+  }
+  var html = '<span class="chip cho"><span class="c">'+CHO[d.cho][0]+'</span><span class="t">初声</span><span class="s">'+esc(jamoEqLabel(CHO[d.cho][1]))+'</span></span>'
+    + '<span class="chip jung"><span class="c">'+JUNG[d.jung][0]+'</span><span class="t">中声</span><span class="s">'+esc(jamoEqLabel(JUNG[d.jung][1]))+'</span></span>';
+  if(d.jong>0 && JONG[d.jong]) html += '<span class="chip jong"><span class="c">'+JONG[d.jong][0]+'</span><span class="t">終声</span><span class="s">'+esc(jamoEqLabel(JONG[d.jong][1]))+'</span></span>';
+  else html += '<span class="chip other"><span class="c">—</span><span class="t">終声</span><span class="s">なし</span></span>';
+  return html;
+}
+function syllableCard(ch){
+  var d = decomposeChar(ch);
+  if(!d) return '';
+  var ro = (d.cho===11 ? '' : CHO[d.cho][1].split(' ')[0]) + JUNG[d.jung][1] + (d.jong>0 ? JONG[d.jong][1] : '');
+  /* For ㅇ initial, roman is just vowel */
+  if(d.cho===11) ro = JUNG[d.jung][1] + (d.jong>0 ? JONG[d.jong][1] : '');
+  var jamo = CHO[d.cho][0] + jamoEqLabel(CHO[d.cho][1].split(' ')[0]) + ' ＋ ' + JUNG[d.jung][0] + '=' + JUNG[d.jung][1] + (d.jong>0 ? ' ＋ ' + JONG[d.jong][0] + '=' + JONG[d.jong][1] + '（パッチム）' : '（パッチムなし）');
+  return '<div class="sylcard"><div class="sb-kr">'+esc(ch)+'</div><div class="sb-ro">'+esc(ro)+'</div><div class="sb-jamo">'+esc(jamo)+'</div></div>';
+}
+document.getElementById('heroSyls').innerHTML = Array.from('안녕하세요').map(syllableCard).join('');
+
+/* ================= Word data ================= */
+var SCENES = [
+  {id:'food', name:'食堂・メニュー', kr:'식당', cls:'scene-food', title:'ソウルの食堂 — メニュー看板'},
+  {id:'subway', name:'地下鉄・駅', kr:'지하철', cls:'scene-subway', title:'地下鉄の案内板 — 駅・のりかえ'},
+  {id:'market', name:'市場', kr:'시장', cls:'scene-market', title:'市場 — 店先の表示'},
+  {id:'street', name:'街の看板', kr:'거리', cls:'scene-street', title:'街角の看板 — 店と注意書き'}
+];
+var WORDS = [
+ {id:'kimchi', scene:'food', kr:'김치찌개', ro:'gimchi-jjigae（キムチチゲ）', imi:'キムチチゲ（キムチの鍋）', tag:'定番',
+  syl:[['김치','gimchi','キムチ'],['찌개','jjigae','チゲ（鍋・汁物）']],
+  note:'찌개 は「チゲ」。食堂の鍋・汁物の総称です。찌 の ㅉ は濃音（つめて強く）。김치＋料理名 の型は 된장찌개（味噌チゲ）などにも広がります。'},
+ {id:'bulgogi', scene:'food', kr:'불고기', ro:'bulgogi（プルゴギ）', imi:'プルゴギ（焼肉）', tag:'定番',
+  syl:[['불','bul','火'],['고기','gogi','肉']],
+  note:'直訳は「火の肉」。불（火）＋고기（肉）の合成語。고기 は 소고기（牛肉）・돼지고기（豚肉）・닭고기（鶏肉）の核になる単語です。'},
+ {id:'bibimbap', scene:'food', kr:'비빔밥', ro:'bibimbap（ピビンパッ）', imi:'ビビンバ（混ぜごはん）', tag:'ごはん',
+  syl:[['비빔','bibim','混ぜること'],['밥','bap','ごはん']],
+  note:'밥 は「ごはん・食事」の最重要語。末尾 ㅂ のパッチムは [p] で止めます。비빔국수（混ぜ麺）・비빔냉면 の 비빔 も同じ部品。'},
+ {id:'naengmyeon', scene:'food', kr:'냉면', ro:'naengmyeon（ネンミョン）', imi:'冷麺', tag:'麺',
+  syl:[['냉','naeng','冷たい'],['면','myeon','麺']],
+  note:'냉 の ㅇ パッチムは [ng]。면（麺）は 라면（ラーメン）・국수 と並ぶ麺の語。물냉면（水冷麺）／비빔냉면（混ぜ冷麺）の2択が定番です。'},
+ {id:'subway', scene:'subway', kr:'지하철', ro:'jihacheol（チハチョル）', imi:'地下鉄', tag:'案内',
+  syl:[['지하','jiha','地下'],['철','cheol','鉄・レール']],
+  note:'지하（地下）＋철（鉄）。漢字語なので、部品ごとに漢字の音が対応します。역（駅）と合わせて 지하철역 で「地下鉄の駅」。'},
+ {id:'exit', scene:'subway', kr:'출구', ro:'chulgu（チュルグ）', imi:'出口', tag:'案内',
+  syl:[['출','chul','出る'],['구','gu','口']],
+  note:'「出る口」で出口。逆の入口は 입구（イプク）。출 の ㄹ パッチムは次の 구 とつながって聞こえることがあります（連音）。まず探すのはこの2つ。'},
+ {id:'toilet', scene:'subway', kr:'화장실', ro:'hwajangsil（ファジャンシル）', imi:'トイレ・化粧室', tag:'案内',
+  syl:[['화장','hwajang','化粧'],['실','sil','室・部屋']],
+  note:'直訳は「化粧室」。실（室）は 教室・사무실（事務所）にも付きます。「화장실 어디예요?（トイレはどこですか？）」は旅の必須フレーズ。'},
+ {id:'transfer', scene:'subway', kr:'환승', ro:'hwanseung（ファンスン）', imi:'乗り換え・乗り換え口', tag:'案内',
+  syl:[['환','hwan','換える'],['승','seung','乗る']],
+  note:'ソウルの地下鉄は路線が多く、환승 案内を追えるかどうかで移動が決まります。환승역 が乗り換え駅。'},
+ {id:'market', scene:'market', kr:'시장', ro:'sijang（シジャン）', imi:'市場・マーケット', tag:'場所',
+  syl:[['시','si','市'],['장','jang','場']],
+  note:'「市場の場」。전통시장（伝統市場）・야시장（夜市場）の看板で見かけます。장 は 市場以外に「場」を表す漢字語の部品。'},
+ {id:'sale', scene:'market', kr:'할인', ro:'harin（ハリン）', imi:'割引・セール', tag:'買い物',
+  syl:[['할','hal','割る'],['인','in','引く']],
+  note:'日本語の「割引」と同じ漢字語。할인 の ㄹ は次の 인 と連音して [하린] と聞こえます。値段を聞くときは 얼마예요?（いくらですか？）。'},
+ {id:'open', scene:'market', kr:'영업중', ro:'yeongeopjung（ヨンオプチュン）', imi:'営業中', tag:'営業',
+  syl:[['영업','yeongeop','営業'],['중','jung','〜中']],
+  note:'중 は「〜中」。영업 の ㅂ パッチム＋중 で、実際の発音は [영엄중] に近くなります（パッチムの音の変化）。看板では緑や青で表示されることが多い表示。'},
+ {id:'closed', scene:'market', kr:'휴무', ro:'hyumu（ヒュム）', imi:'休業・定休日', tag:'営業',
+  syl:[['휴','hyu','休む'],['무','mu','休み（語尾）']],
+  note:'영업중 と対になる表示。정기휴무 は「定休日」。曜日とセットで書かれていることが多いので、数字と曜日も一緒に確認を。'},
+ {id:'restaurant', scene:'street', kr:'식당', ro:'sikdang（シクタン）', imi:'食堂・レストラン', tag:'店',
+  syl:[['식','sik','食'],['당','dang','堂']],
+  note:'「食堂」そのもの。한식당（韓食堂）・분식당（粉食店）のように前に種類が付きます。街を歩くとき一番頼りになる看板。'},
+ {id:'hotel', scene:'street', kr:'호텔', ro:'hotel（ホテル）', imi:'ホテル', tag:'店',
+  syl:[['호','ho','ホ'],['텔','tel','テル']],
+  note:'英語 hotel の音をそのままハングルにした外来語。텔 の ㄹ がパッチム。外来語はカタカナ感覚で読めるものが多く、ハングル入門の近道です。'},
+ {id:'danger', scene:'street', kr:'위험', ro:'wiheom（ウィホム）', imi:'危険', tag:'注意',
+  syl:[['위','wi','危'],['험','heom','険しい']],
+  note:'日本語の「危険」と同じ漢字語。赤や黄色の看板でこの形を見たら近づかない。形で覚えておく価値のある単語の筆頭です。'},
+ {id:'noentry', scene:'street', kr:'출입금지', ro:'churip-geumji（チュリプクムジ）', imi:'立入禁止・出入禁止', tag:'注意',
+  syl:[['출입','churip','出入り'],['금지','geumji','禁止']],
+  note:'금지（禁止）＋対象 の型は 사진촬영금지（撮影禁止）・흡연금지（喫煙禁止）にも。撮影で旅する人ほど先に覚えたい型です。実際の発音では 출입 の ㅂ が次の ㄱ につられて強くなります。'}
+];
+var PHRASES = {
+ '안녕하세요':['annyeonghaseyo（アンニョンハセヨ）','こんにちは'],
+ '감사합니다':['gamsahamnida（カムサハムニダ）','ありがとうございます'],
+ '김치찌개 주세요':['gimchi-jjigae juseyo','キムチチゲをください'],
+ '계산서 주세요':['gyesanseo juseyo（ケサンソ ジュセヨ）','お会計をお願いします'],
+ '얼마예요':['eolmayeyo（オルマエヨ）','いくらですか？'],
+ '맛있어요':['masisseoyo（マシッソヨ）','おいしいです'],
+ '화장실 어디예요':['hwajangsil eodiyeyo','トイレはどこですか？'],
+ '주세요':['juseyo（ジュセヨ）','〜をください'],
+ '불고기':['bulgogi（プルゴギ）','プルゴギ'],
+ '지하철':['jihacheol（チハチョル）','地下鉄'],
+ '출구':['chulgu（チュルグ）','出口'],
+ '입구':['ipgu（イプク）','入口']
+};
+
+/* ================= Lens ================= */
+var curScene='food', curWord=null, layerRo=true, layerImi=true;
+var tabsEl=document.getElementById('sceneTabs'), signsEl=document.getElementById('signs'),
+    frameEl=document.getElementById('lensFrame'), titleEl=document.getElementById('sceneTitle'),
+    decompEl=document.getElementById('decomp');
+
+SCENES.forEach(function(sc){
+  var b=document.createElement('button');
+  b.className='scene-tab'; b.setAttribute('role','tab'); b.dataset.id=sc.id;
+  b.setAttribute('aria-selected', sc.id===curScene ? 'true':'false');
+  b.innerHTML=sc.name+'<span class="kr" lang="ko">'+sc.kr+'</span>';
+  b.addEventListener('click',function(){ selectScene(sc.id); });
+  tabsEl.appendChild(b);
+});
+function selectScene(id){
+  curScene=id;
+  Array.prototype.forEach.call(tabsEl.children,function(t){ t.setAttribute('aria-selected', t.dataset.id===id?'true':'false'); });
+  renderSigns();
+}
+function renderSigns(){
+  var sc=SCENES.filter(function(s){return s.id===curScene;})[0];
+  frameEl.className='lensframe '+sc.cls;
+  titleEl.innerHTML=sc.title+' <span class="kr" lang="ko">'+sc.kr+'</span>';
+  signsEl.innerHTML='';
+  WORDS.filter(function(w){return w.scene===curScene;}).forEach(function(w){
+    var b=document.createElement('button');
+    b.className='sign'; b.dataset.id=w.id; b.setAttribute('aria-pressed', curWord===w.id?'true':'false');
+    b.innerHTML='<span class="s-tag">'+w.tag+'</span>'
+      +'<span class="s-kr" lang="ko">'+w.kr+'</span>'
+      +'<span class="s-ro'+(layerRo?'':' layer-off')+'">'+w.ro+'</span>'
+      +'<span class="s-imi'+(layerImi?'':' layer-off')+'">'+w.imi+'</span>';
+    b.addEventListener('click',function(){ showWord(w.id, true); });
+    signsEl.appendChild(b);
+  });
+}
+function speak(text){
+  try{
+    var u=new SpeechSynthesisUtterance(text); u.lang='ko-KR'; u.rate=0.82;
+    window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+function wordJamoHtml(word){
+  var html='';
+  Array.from(word).forEach(function(ch){
+    if(/\s/.test(ch)) return;
+    if(!decomposeChar(ch)){
+      html += '<div class="dc-sec-label">「'+esc(ch)+'」</div><div class="charrow">'+jamoChipsForChar(ch)+'</div>';
+      return;
+    }
+    html += '<div class="dc-sec-label">「<span class="kr" lang="ko">'+esc(ch)+'</span>」の部品</div><div class="charrow">'+jamoChipsForChar(ch)+'</div>';
+  });
+  return html;
+}
+function showWord(id, scroll){
+  curWord=id;
+  var w=WORDS.filter(function(x){return x.id===id;})[0]; if(!w) return;
+  if (w.scene!==curScene) selectScene(w.scene);
+  Array.prototype.forEach.call(signsEl.children,function(s){ s.setAttribute('aria-pressed', s.dataset.id===id?'true':'false'); });
+  var sylHtml=w.syl.map(function(s,i){
+    return (i>0?'<span class="syl-join">＋</span>':'')
+      +'<span class="syl"><span class="st" lang="ko">'+s[0]+'</span><span class="sr">'+s[1]+'</span>'
+      +(s[2]?'<span class="sg">'+s[2]+'</span>':'')+'</span>';
+  }).join('');
+  decompEl.innerHTML=
+    '<div class="dc-top"><div class="dc-word kr" lang="ko">'+w.kr+'</div>'
+    +'<div class="dc-meta"><div class="dc-ro">'+w.ro+'</div><div class="dc-imi"><b>'+w.imi+'</b></div></div>'
+    +'<button class="speak-btn" id="dcSpeak">音を聞く</button></div>'
+    +'<div class="dc-sec-label">ことばの部品 — 意味のまとまりで割る</div>'
+    +'<div class="syls">'+sylHtml+'</div>'
+    +'<div class="dc-sec-label">文字の部品 — 初声・中声・終声（パッチム）</div>'
+    + wordJamoHtml(w.kr)
+    +'<p class="dc-note"><b>旅メモ：</b>'+w.note+'</p>';
+  document.getElementById('dcSpeak').addEventListener('click',function(){ speak(w.kr); });
+  if (scroll) decompEl.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+function bindLayer(id, key){
+  var btn=document.getElementById(id);
+  btn.addEventListener('click',function(){
+    var on=btn.getAttribute('aria-pressed')!=='true';
+    btn.setAttribute('aria-pressed', on?'true':'false');
+    if(key==='ro') layerRo=on; else layerImi=on;
+    renderSigns();
+    if(curWord){ Array.prototype.forEach.call(signsEl.children,function(s){ s.setAttribute('aria-pressed', s.dataset.id===curWord?'true':'false'); }); }
+  });
+}
+bindLayer('layerRo','ro'); bindLayer('layerImi','imi');
+renderSigns(); showWord('kimchi', false);
+
+/* ================= Lab ================= */
+var labInput=document.getElementById('labInput'), labResult=document.getElementById('labResult'),
+    phraseHit=document.getElementById('phraseHit');
+/* ---- Meaning dictionary: sign/wordbook data + known phrases + travel vocabulary
+   (basics / food / transport / shopping / hotel / signs / emergency, ~600 words).
+   No guessed meanings: unknown words are labelled as not in the dictionary. ---- */
+var DICT={};
+WORDS.forEach(function(w){ DICT[w.kr]={ro:w.ro, imi:w.imi, parts:w.syl, note:w.note}; });
+Object.keys(PHRASES).forEach(function(p){
+  if(p.indexOf(' ')===-1 && !DICT[p]) DICT[p]={ro:PHRASES[p][0], imi:PHRASES[p][1], parts:null, note:null};
+});
+var DICT_FOOD=[
+['김치','gimchi','キムチ'],['찌개','jjigae','チゲ（鍋・汁物）'],['된장찌개','doenjang-jjigae','テンジャンチゲ（味噌チゲ）'],
+['순두부찌개','sundubu-jjigae','スンドゥブチゲ（豆腐チゲ）'],['부대찌개','budae-jjigae','プデチゲ'],
+['고기','gogi','肉'],['소고기','sogogi','牛肉'],['돼지고기','dwaejigogi','豚肉'],['닭고기','dakgogi','鶏肉'],['양고기','yanggogi','羊肉'],
+['해산물','haesanmul','海産物・シーフード'],['생선','saengseon','魚'],['새우','saeu','エビ'],['오징어','ojingeo','イカ'],['조개','jogae','貝'],
+['밥','bap','ごはん・食事'],['국수','guksu','麺類'],['라면','ramyeon','ラーメン'],['우동','udong','うどん'],
+['떡','tteok','トック（餅）'],['떡볶이','tteokbokki','トッポッキ'],['만두','mandu','マンドゥ（餃子）'],['김밥','gimbap','キンパ（のり巻き）'],
+['삼겹살','samgyeopsal','サムギョプサル'],['갈비','galbi','カルビ'],['닭갈비','dakgalbi','タッカルビ'],['족발','jokbal','チョッパル（豚足）'],['보쌈','bossam','ポッサム（ゆで豚）'],
+['치킨','chikin','チキン（フライドチキン）'],['피자','pija','ピザ'],['햄버거','haembeogeo','ハンバーガー'],['샌드위치','saendeuwichi','サンドイッチ'],
+['빵','ppang','パン'],['케이크','keikeu','ケーキ'],['과자','gwaja','お菓子'],['아이스크림','aiseukeurim','アイスクリーム'],
+['국','guk','汁・スープ'],['탕','tang','スープ（湯）'],['삼계탕','samgyetang','サムゲタン'],['설렁탕','seolleongtang','ソルロンタン'],
+['갈비탕','galbitang','カルビタン'],['미역국','miyeokguk','ワカメスープ'],
+['된장','doenjang','テンジャン（味噌）'],['간장','ganjang','醤油'],['고추장','gochujang','コチュジャン'],
+['소금','sogeum','塩'],['설탕','seoltang','砂糖'],['후추','huchu','こしょう'],['기름','gireum','油'],
+['물','mul','水'],['우유','uyu','牛乳'],['커피','keopi','コーヒー'],['차','cha','お茶'],['녹차','nokcha','緑茶'],['홍차','hongcha','紅茶'],
+['주스','juseu','ジュース'],['콜라','kolla','コーラ'],['사이다','saida','サイダー'],['맥주','maekju','ビール'],['소주','soju','ソジュ（焼酎）'],
+['막걸리','makgeolli','マッコリ'],['와인','wain','ワイン'],['술','sul','お酒'],['음료','eumnyo','飲み物'],
+['메뉴','menyu','メニュー'],['주문','jumun','注文'],['계산','gyesan','お会計'],['계산서','gyesanseo','お会計の伝票'],['영수증','yeongsujeung','レシート'],
+['반찬','banchan','おかず'],['김','gim','のり'],['계란','gyeran','卵'],['달걀','dalgyal','卵'],['치즈','chijeu','チーズ'],['버터','beoteo','バター'],
+['야채','yachae','野菜'],['채소','chaeso','野菜'],['과일','gwail','果物'],['사과','sagwa','りんご'],['배','bae','梨（お腹・船の意味も）'],
+['포도','podo','ぶどう'],['딸기','ttalgi','いちご'],['수박','subak','すいか'],['복숭아','boksunga','桃'],['바나나','banana','バナナ'],
+['오렌지','orenji','オレンジ'],['레몬','remon','レモン'],['감자','gamja','じゃがいも'],['고구마','goguma','さつまいも'],
+['양파','yangpa','玉ねぎ'],['마늘','maneul','にんにく'],['고추','gochu','唐辛子'],['오이','oi','きゅうり'],['당근','danggeun','にんじん'],
+['토마토','tomato','トマト'],['상추','sangchu','サンチュ（レタス）'],['깻잎','kkaennip','エゴマの葉'],['버섯','beoseot','きのこ'],
+['두부','dubu','豆腐'],['콩','kong','豆'],['쌀','ssal','米'],['맛','mat','味'],['매운','maeun','辛い'],
+['포장','pojang','持ち帰り（包装）'],['배달','baedal','出前・デリバリー'],['예약','yeyak','予約'],['자리','jari','席'],
+['일인분','irinbun','1人前'],['이인분','iinbun','2人前'],['공기밥','gonggibap','ごはん1杯（お茶碗）'],
+['숟가락','sutgarak','スプーン'],['젓가락','jeotgarak','箸'],['그릇','geureut','器・お椀'],['컵','keop','カップ'],
+['병','byeong','瓶'],['잔','jan','グラス・杯'],['휴지','hyuji','ティッシュ'],['물티슈','multisyu','ウェットティッシュ']
+];
+var DICT_TRANS=[
+['역','yeok','駅'],['기차','gicha','列車'],['열차','yeolcha','列車'],['버스','beoseu','バス'],['택시','taeksi','タクシー'],
+['비행기','bihaenggi','飛行機'],['공항','gonghang','空港'],['자전거','jajeongeo','自転車'],['오토바이','otobai','バイク'],['자동차','jadongcha','自動車・車'],
+['길','gil','道'],['거리','geori','通り・距離'],['다리','dari','橋（脚の意味も）'],['터널','teoneol','トンネル'],['사거리','sageori','交差点'],
+['횡단보도','hoengdanbodo','横断歩道'],['신호등','sinhodung','信号'],['왼쪽','oenjjok','左'],['오른쪽','oreunjjok','右'],
+['앞','ap','前'],['뒤','dwi','後ろ'],['옆','yeop','横・となり'],['위','wi','上'],['아래','arae','下'],['안','an','中・内側'],['밖','bak','外'],
+['근처','geuncheo','近く・付近'],['맞은편','majeunpyeon','向かい側'],['직진','jikjin','直進'],['우회전','uhoejeon','右折'],['좌회전','jwahoejeon','左折'],
+['정류장','jeongnyujang','停留所'],['승강장','seunggangjang','乗り場・ホーム'],['개찰구','gaechalgu','改札口'],['매표소','maepyoso','切符売り場'],
+['표','pyo','切符・表'],['승차권','seungchagwon','乗車券'],['환승역','hwanseungyeok','乗り換え駅'],['종점','jongjeom','終点'],
+['방면','bangmyeon','〜方面'],['호선','hoseon','〜号線'],['급행','geuphaeng','急行'],['완행','wanhaeng','各駅停車'],
+['첫차','cheotcha','始発'],['막차','makcha','終電・最終便'],['시간표','siganpyo','時刻表'],['노선도','noseondo','路線図'],
+['교통카드','gyotongkadeu','交通カード'],['충전','chungjeon','チャージ・充電'],['잔액','janaek','残高'],['요금','yogeum','料金'],['운임','unim','運賃'],
+['도착','dochak','到着'],['출발','chulbal','出発'],['지연','jiyeon','遅延'],['운행','unhaeng','運行'],['정차','jeongcha','停車'],
+['문','mun','ドア・門'],['창문','changmun','窓'],['좌석','jwaseok','座席'],['빈자리','binjari','空席'],['손잡이','sonjabi','つり革・取っ手'],
+['엘리베이터','ellibeiteo','エレベーター'],['에스컬레이터','eseukeolleiteo','エスカレーター'],['계단','gyedan','階段'],
+['주차장','juchajang','駐車場'],['주차','jucha','駐車'],['주유소','juyuso','ガソリンスタンド'],['고속도로','gosokdoro','高速道路'],
+['지도','jido','地図'],['방향','banghyang','方向'],['차도','chado','車道'],['인도','indo','歩道'],['건널목','geonneolmok','踏切'],
+['터미널','teomineol','ターミナル'],['고속버스','gosokbeoseu','高速バス'],['시내버스','sinaebeoseu','市内バス'],['공항버스','gonghangbeoseu','空港バス（リムジン）'],
+['렌터카','renteoka','レンタカー'],['운전','unjeon','運転'],['면허','myeonheo','免許'],['톨게이트','tolgeiteu','料金所']
+];
+var DICT_SHOP=[
+['가게','gage','店'],['상점','sangjeom','商店'],['백화점','baekhwajeom','デパート'],['마트','mateu','マート・スーパー'],['슈퍼','syupeo','スーパー'],
+['편의점','pyeonuijeom','コンビニ'],['약국','yakguk','薬局'],['서점','seojeom','書店'],['옷가게','otgage','洋服店'],
+['신발','sinbal','靴'],['옷','ot','服'],['바지','baji','ズボン'],['치마','chima','スカート'],['원피스','wonpiseu','ワンピース'],
+['셔츠','syeocheu','シャツ'],['티셔츠','tisyeocheu','Tシャツ'],['코트','koteu','コート'],['모자','moja','帽子'],['가방','gabang','かばん・バッグ'],
+['지갑','jigap','財布'],['시계','sigye','時計'],['안경','angyeong','メガネ'],['우산','usan','傘'],['장갑','janggap','手袋'],['목도리','mokdori','マフラー'],
+['화장품','hwajangpum','化粧品'],['향수','hyangsu','香水'],['비누','binu','石けん'],['샴푸','syampu','シャンプー'],
+['칫솔','chitsol','歯ブラシ'],['치약','chiyak','歯みがき粉'],['수건','sugeon','タオル'],['기념품','ginyeompum','お土産・記念品'],['선물','seonmul','プレゼント'],
+['가격','gagyeok','価格'],['값','gap','値段'],['세일','seil','セール'],['무료','muryo','無料'],['유료','yuryo','有料'],
+['현금','hyeongeum','現金'],['카드','kadeu','カード'],['신용카드','sinyongkadeu','クレジットカード'],['동전','dongjeon','小銭'],['지폐','jipye','紙幣'],
+['거스름돈','geoseureumdon','おつり'],['교환','gyohwan','交換'],['환불','hwanbul','返金'],['반품','banpum','返品'],
+['사이즈','saijeu','サイズ'],['색상','saeksang','色'],['색','saek','色'],
+['빨간색','ppalgansaek','赤'],['파란색','paransaek','青'],['노란색','noransaek','黄色'],['검은색','geomeunsaek','黒'],['흰색','huinsaek','白'],
+['초록색','choroksaek','緑'],['분홍색','bunhongsaek','ピンク'],['보라색','borasaek','紫'],['회색','hoesaek','グレー'],['갈색','galsaek','茶色'],['주황색','juhwangsaek','オレンジ色'],
+['큰','keun','大きい'],['작은','jageun','小さい'],['긴','gin','長い'],['짧은','jjalbeun','短い'],['무거운','mugeoun','重い'],['가벼운','gabyeoun','軽い'],
+['새것','saegeot','新品'],['중고','junggo','中古'],['품질','pumjil','品質'],['인기','ingi','人気'],['추천','chucheon','おすすめ'],
+['봉투','bongtu','袋'],['계산대','gyesandae','レジ'],['직원','jigwon','店員・スタッフ'],['손님','sonnim','お客さん'],
+['영업시간','yeongeopsigan','営業時間'],['오픈','opeun','オープン・開店'],['면세','myeonse','免税'],['면세점','myeonsejeom','免税店'],
+['비싼','bissan','高い（値段）'],['싼','ssan','安い'],['쇼핑','syoping','買い物・ショッピング'],['장바구니','jangbaguni','買い物かご'],['카트','kateu','カート']
+];
+var DICT_HOTEL=[
+['숙소','sukso','宿泊施設・宿'],['모텔','motel','モーテル'],['게스트하우스','geseuteuhauseu','ゲストハウス'],['호스텔','hoseutel','ホステル'],
+['펜션','pensyeon','ペンション'],['민박','minbak','民泊'],['여관','yeogwan','旅館'],['방','bang','部屋'],['객실','gaeksil','客室'],
+['싱글룸','singgeullum','シングルルーム'],['더블룸','deobeullum','ダブルルーム'],['트윈룸','teuwillum','ツインルーム'],['스위트','seuwiteu','スイートルーム'],
+['침대','chimdae','ベッド'],['이불','ibul','掛け布団'],['베개','begae','枕'],['욕실','yoksil','浴室'],['샤워','syawo','シャワー'],['욕조','yokjo','浴槽'],
+['변기','byeongi','便器'],['세면대','semyeondae','洗面台'],['거울','geoul','鏡'],['드라이어','deuraieo','ドライヤー'],
+['에어컨','eeokeon','エアコン'],['난방','nanbang','暖房'],['히터','hiteo','ヒーター'],['텔레비전','tellebijeon','テレビ'],['냉장고','naengjanggo','冷蔵庫'],
+['와이파이','waipai','Wi-Fi'],['비밀번호','bimilbeonho','暗証番号'],['열쇠','yeolsoe','鍵'],['카드키','kadeuki','カードキー'],
+['프런트','peureonteu','フロント'],['로비','robi','ロビー'],['체크인','chekeuin','チェックイン'],['체크아웃','chekeuaut','チェックアウト'],
+['숙박','sukbak','宿泊'],['박','bak','〜泊'],['연박','yeonbak','連泊'],['조식','josik','朝食'],['석식','seoksik','夕食'],
+['룸서비스','rumseobiseu','ルームサービス'],['세탁','setak','洗濯'],['청소','cheongso','掃除・清掃'],['금고','geumgo','金庫'],
+['짐','jim','荷物'],['캐리어','kaerieo','スーツケース'],['보관','bogwan','保管'],['전망','jeonmang','眺め・展望'],
+['금연','geumyeon','禁煙'],['흡연','heubyeon','喫煙'],['흡연실','heubyeonsil','喫煙室'],['주차가능','juchaganeung','駐車可能'],
+['온수','onsu','お湯'],['냉수','naengsu','冷水'],['슬리퍼','seullipeo','スリッパ'],['가운','gaun','ガウン'],['어메니티','eomeniti','アメニティ']
+];
+var DICT_SIGNS=[
+['안내','annae','案内'],['표지판','pyojipan','標識・案内板'],['주의','juui','注意'],['경고','gyeonggo','警告'],['금지','geumji','禁止'],
+['촬영','chwallyeong','撮影'],['사진','sajin','写真'],['사진촬영금지','sajinchwallyeong-geumji','写真撮影禁止'],
+['흡연금지','heubyeon-geumji','喫煙禁止'],['주차금지','jucha-geumji','駐車禁止'],['정차금지','jeongcha-geumji','停車禁止'],['통행금지','tonghaeng-geumji','通行禁止'],
+['통행','tonghaeng','通行'],['보행자','bohaengja','歩行者'],['공사중','gongsajung','工事中'],['공사','gongsa','工事'],['우회','uhoe','迂回'],
+['막다른길','makdareungil','行き止まり'],['일방통행','ilbangtonghaeng','一方通行'],['서행','seohaeng','徐行'],['조심','josim','気をつけて'],['미끄럼','mikkeureom','滑ります（注意）'],
+['비상구','bisanggu','非常口'],['비상','bisang','非常・緊急'],['소화기','sohwagi','消火器'],['화재','hwajae','火災'],['대피소','daepiso','避難所'],['피난','pinan','避難'],
+['남자','namja','男性'],['여자','yeoja','女性'],['장애인','jangaein','障害のある方'],['노약자','noyakja','お年寄り・体の弱い方'],['임산부','imsanbu','妊婦'],
+['유아','yua','幼児'],['어린이','eorini','子ども'],['성인','seongin','成人'],['청소년','cheongsonyeon','青少年'],
+['출입','churip','出入り'],['개방','gaebang','開放'],['폐쇄','pyeswae','閉鎖'],['안전','anjeon','安全'],['환영','hwanyeong','歓迎'],['어서오세요','eoseo-oseyo','いらっしゃいませ'],
+['정기휴무','jeonggihyumu','定休日'],['휴일','hyuil','休日'],['공휴일','gonghyuil','祝日'],['연중무휴','yeonjungmuhyu','年中無休'],
+['무료주차','muryojucha','無料駐車'],['유료주차','yuryojucha','有料駐車'],['만차','mancha','満車'],['빈차','bincha','空車'],
+['지하도','jihado','地下道'],['육교','yukgyo','歩道橋'],['공원','gongwon','公園'],['광장','gwangjang','広場'],['해변','haebyeon','海辺・ビーチ'],
+['바다','bada','海'],['강','gang','川'],['산','san','山'],['섬','seom','島'],['동네','dongne','町・近所'],
+['시청','sicheong','市庁'],['구청','gucheong','区庁'],['경찰서','gyeongchalseo','警察署'],['소방서','sobangseo','消防署'],['우체국','ucheguk','郵便局'],
+['은행','eunhaeng','銀行'],['병원','byeongwon','病院'],['학교','hakgyo','学校'],['대학교','daehakgyo','大学'],
+['박물관','bangmulgwan','博物館'],['미술관','misulgwan','美術館'],['도서관','doseogwan','図書館'],['영화관','yeonghwagwan','映画館'],['극장','geukjang','劇場'],['경기장','gyeonggijang','スタジアム'],
+['관광안내소','gwangwang-annaeso','観光案内所'],['관광','gwangwang','観光'],['명소','myeongso','名所'],['유적지','yujeokji','史跡'],
+['궁','gung','宮殿'],['절','jeol','お寺'],['교회','gyohoe','教会'],['성당','seongdang','聖堂'],['24시간','isipsa sigan','24時間']
+];
+var DICT_EMERG=[
+['도와주세요','dowajuseyo','助けてください'],['도움','doum','助け'],['긴급','gingeup','緊急'],['응급','eunggeup','救急・応急'],['구급차','gugeupcha','救急車'],
+['경찰','gyeongchal','警察'],['소방','sobang','消防'],['신고','singo','通報・届出'],['사고','sago','事故'],['부상','busang','けが'],
+['아프다','apeuda','痛い・具合が悪い'],['아파요','apayo','痛いです・具合が悪いです'],
+['머리','meori','頭'],['등','deung','背中'],['어깨','eokkae','肩'],['손','son','手'],['발','bal','足'],['눈','nun','目（雪の意味も）'],
+['코','ko','鼻'],['입','ip','口'],['귀','gwi','耳'],['목','mok','首・のど'],['치아','chia','歯'],['가슴','gaseum','胸'],['심장','simjang','心臓'],
+['기침','gichim','咳'],['콧물','konmul','鼻水'],['재채기','jaechaegi','くしゃみ'],['감기','gamgi','風邪'],['독감','dokgam','インフルエンザ'],
+['설사','seolsa','下痢'],['변비','byeonbi','便秘'],['구토','guto','嘔吐'],['어지러움','eojireoum','めまい'],
+['두통','dutong','頭痛'],['복통','boktong','腹痛'],['치통','chitong','歯痛'],['생리통','saengritong','生理痛'],
+['알레르기','allereugi','アレルギー'],['천식','cheonsik','喘息'],['당뇨','dangnyo','糖尿病'],['고혈압','gohyeorap','高血圧'],
+['약','yak','薬'],['처방','cheobang','処方'],['처방전','cheobangjeon','処方箋'],['진통제','jintongje','鎮痛剤'],['감기약','gamgiyak','風邪薬'],
+['소화제','sohwaje','消化剤'],['연고','yeongo','軟膏'],['반창고','banchanggo','絆創膏'],['마스크','maseukeu','マスク'],['체온계','cheongye','体温計'],
+['의원','uiwon','医院・クリニック'],['치과','chigwa','歯科'],['안과','angwa','眼科'],['내과','naegwa','内科'],['외과','oegwa','外科'],
+['소아과','soagwa','小児科'],['산부인과','sanbuingwa','産婦人科'],['피부과','pibugwa','皮膚科'],['응급실','eunggeupsil','救急室'],
+['진료','jinryo','診療'],['접수','jeopsu','受付'],['대기','daegi','待ち・待機'],['보험','boheom','保険'],
+['여권','yeogwon','パスポート'],['분실','bunsil','紛失'],['도난','donan','盗難'],['휴대폰','hyudaepon','携帯電話'],['충전기','chungjeongi','充電器'],
+['번역','beonyeok','翻訳'],['통역','tongyeok','通訳'],['일본어','ilboneo','日本語'],['한국어','hangugeo','韓国語'],['영어','yeongeo','英語'],
+['일본','ilbon','日本'],['한국','hanguk','韓国']
+];
+var DICT_BASICS=[
+['네','ne','はい'],['아니요','aniyo','いいえ'],['안녕','annyeong','こんにちは（親しい間柄）'],['감사','gamsa','感謝'],
+['죄송합니다','joesonghamnida','申し訳ありません'],['미안합니다','mianhamnida','ごめんなさい'],['실례합니다','sillyehamnida','失礼します'],
+['저','jeo','私（丁寧な言い方）'],['나','na','私（親しい言い方）'],['우리','uri','私たち'],
+['이것','igeot','これ'],['그것','geugeot','それ'],['저것','jeogeot','あれ'],
+['여기','yeogi','ここ'],['거기','geogi','そこ'],['저기','jeogi','あそこ'],
+['오늘','oneul','今日'],['내일','naeil','明日'],['어제','eoje','昨日'],['지금','jigeum','今'],['나중','najung','あとで'],
+['먼저','meonjeo','先に'],['같이','gachi','一緒に'],['혼자','honja','ひとりで'],['모두','modu','全部・みんな'],
+['조금','jogeum','少し'],['많이','mani','たくさん'],['빨리','ppalli','早く・急いで'],['천천히','cheoncheonhi','ゆっくり'],
+['정말','jeongmal','本当に'],['진짜','jinjja','本当に（くだけた言い方）'],['아마','ama','たぶん'],
+['그리고','geurigo','そして'],['하지만','hajiman','しかし'],['그래서','geuraeseo','だから'],
+['왜','wae','なぜ'],['뭐','mwo','何'],['누구','nugu','誰'],['어디','eodi','どこ'],['언제','eonje','いつ'],
+['어떻게','eotteoke','どうやって・どのように'],['얼마','eolma','いくら（金額・量）'],['몇','myeot','いくつ・何〜'],
+['하나','hana','1（固有数詞）'],['둘','dul','2（固有数詞）'],['셋','set','3（固有数詞）'],['넷','net','4（固有数詞）'],['다섯','daseot','5（固有数詞）'],
+['여섯','yeoseot','6（固有数詞）'],['일곱','ilgop','7（固有数詞）'],['여덟','yeodeol','8（固有数詞）'],['아홉','ahop','9（固有数詞）'],['열','yeol','10（固有数詞）／熱'],
+['일','il','1（漢数詞）'],['이','i','2（漢数詞）'],['삼','sam','3（漢数詞）'],['사','sa','4（漢数詞）'],['오','o','5（漢数詞）'],
+['육','yuk','6（漢数詞）'],['칠','chil','7（漢数詞）'],['팔','pal','8（漢数詞）'],['구','gu','9（漢数詞）'],['십','sip','10（漢数詞）'],
+['백','baek','100'],['천','cheon','1000'],['만','man','1万'],['원','won','ウォン（韓国の通貨）'],
+['시','si','〜時'],['분','bun','〜分'],['시간','sigan','時間'],['하루','haru','1日'],['주','ju','〜週'],['달','dal','〜月（期間）'],['년','nyeon','〜年'],['요일','yoil','曜日'],
+['월요일','woryoil','月曜日'],['화요일','hwayoil','火曜日'],['수요일','suyoil','水曜日'],['목요일','mogyoil','木曜日'],
+['금요일','geumyoil','金曜日'],['토요일','toyoil','土曜日'],['일요일','iryoil','日曜日'],
+['아침','achim','朝'],['점심','jeomsim','昼・昼食'],['저녁','jeonyeok','夕方・夕食'],['밤','bam','夜'],
+['오전','ojeon','午前'],['오후','ohu','午後'],['주말','jumal','週末'],['평일','pyeongil','平日'],['매일','maeil','毎日'],
+['작년','jangnyeon','去年'],['올해','olhae','今年'],['내년','naenyeon','来年']
+];
+[DICT_BASICS,DICT_FOOD,DICT_TRANS,DICT_SHOP,DICT_HOTEL,DICT_SIGNS,DICT_EMERG].forEach(function(list){
+  list.forEach(function(e){ if(!DICT[e[0]]) DICT[e[0]]={ro:e[1], imi:e[2], parts:null, note:null}; });
+});
+function cleanToken(t){ return String(t||'').replace(/^[.,!?。？！·:;()"“”'']+|[.,!?。？！·:;()"“”'']+$/g,''); }
+function romanizeWord(word){
+  var out='';
+  Array.from(word).forEach(function(ch){
+    var d=decomposeChar(ch);
+    if(!d){ return; }
+    var ro=(d.cho===11 ? '' : CHO[d.cho][1].split(' ')[0]) + JUNG[d.jung][1] + (d.jong>0 ? JONG[d.jong][1] : '');
+    if(d.cho===11) ro=JUNG[d.jung][1] + (d.jong>0 ? JONG[d.jong][1] : '');
+    out+=ro;
+  });
+  return out;
+}
+/* Trailing particles stripped to reach the dictionary stem (longest first).
+   A hit is only returned when the remaining stem itself is in DICT, and
+   stripping is repeated so stacked particles (에서는 等) also resolve. */
+var PARTICLES=['에서는','에서','에게','으로','부터','까지','한테','이랑','이나','은','는','이','가','을','를','에','로','와','과','도','만','의','랑','나'];
+function stripParticleLookup(t){
+  var cur=t;
+  for(var iter=0; iter<3; iter++){
+    var stripped=false;
+    for(var i=0;i<PARTICLES.length;i++){
+      var p=PARTICLES[i];
+      if(cur.length>p.length && cur.slice(cur.length-p.length)===p){
+        var stem=cur.slice(0, cur.length-p.length);
+        if(DICT[stem]) return {key:stem, entry:DICT[stem], via:'particle'};
+        cur=stem; stripped=true; break;
+      }
+    }
+    if(!stripped) return null;
+  }
+  return null;
+}
+function lookupWord(token){
+  var t=cleanToken(token);
+  if(!t) return null;
+  if(DICT[t]) return {key:t, entry:DICT[t], via:'exact'};
+  var sp=stripParticleLookup(t);
+  if(sp) return sp;
+  /* longest known word contained at the start of the token (e.g. followed by a particle/ending) */
+  var best=null;
+  Object.keys(DICT).forEach(function(k){ if(t.indexOf(k)===0 && t.length>k.length && (!best || k.length>best.length)) best=k; });
+  if(best) return {key:best, entry:DICT[best], via:'prefix'};
+  return null;
+}
+function analyze(){
+  var text=labInput.value.trim();
+  if(!text){ labResult.innerHTML=''; phraseHit.innerHTML=''; return; }
+  var key=text.replace(/\s+/g,' ').replace(/[?？!！.。]/g,'');
+  var hitKey = PHRASES[key] ? key : (PHRASES[text] ? text : null);
+  phraseHit.innerHTML = hitKey
+    ? '<div class="phrase-hit"><span class="pr">'+esc(PHRASES[hitKey][0])+'</span> — '+esc(PHRASES[hitKey][1])+
+      ' <button class="speak-btn" id="phSpeak" style="margin-left:8px">音を聞く</button></div>' : '';
+  if (hitKey) document.getElementById('phSpeak').addEventListener('click',function(){ speak(hitKey); });
+  var words=text.split(/\s+/).filter(Boolean);
+  /* ---- Overall meaning ---- */
+  var overallHtml='';
+  if(hitKey){
+    overallHtml='<div class="overall-box"><div class="ob-label">全体の意味 — 既知のフレーズと一致</div><div class="ob-text">'+esc(PHRASES[hitKey][1])+'</div><div class="ob-note">この文はアプリ内の既知フレーズと一致したため、その訳を表示しています。</div></div>';
+  } else {
+    var known=[], unknownCount=0;
+    words.forEach(function(wd){
+      var lk=lookupWord(wd);
+      if(lk) known.push({token:wd, imi:lk.entry.imi});
+      else unknownCount++;
+    });
+    if(known.length && words.length>1){
+      overallHtml='<div class="overall-box"><div class="ob-label">全体の意味 — 分かった単語からの推定（断定ではありません）</div><div class="ob-text">'
+        + known.map(function(k){ return esc(k.token)+'＝'+esc(k.imi); }).join(' ／ ')
+        +'</div><div class="ob-note">文全体の登録訳はないため、辞書で分かった単語の意味をつないで全体像を示しています。語順や助詞によって実際の意味は変わります'
+        + (unknownCount? '。辞書にない単語が '+unknownCount+' 語あり、その部分は推定に含めていません。' : '。')
+        +'</div></div>';
+    } else if(known.length===1 && words.length===1){
+      overallHtml='<div class="overall-box"><div class="ob-label">全体の意味</div><div class="ob-text">'+esc(known[0].imi)+'</div><div class="ob-note">単語1語の入力のため、その単語の意味が全体の意味です。</div></div>';
+    } else if(!known.length){
+      overallHtml='<div class="overall-box"><div class="ob-label">全体の意味</div><div class="ob-text" style="font-size:15px">アプリ内の辞書で意味が分かる単語がありませんでした</div><div class="ob-note">意味は推測で作っていません。下の各単語カードでは、読みと分解だけを表示しています。</div></div>';
+    }
+  }
+  /* ---- Per-word cards: decomposition + reading + meaning ---- */
+  var cardsHtml = words.map(function(word){
+    var lk=lookupWord(word);
+    var ro = lk ? lk.entry.ro : romanizeWord(word);
+    var imiHtml, partsHtml='';
+    if(lk){
+      var viaNote = lk.via==='prefix' ? ' <span style="font-size:12.5px;color:var(--ink2)">（「'+esc(lk.key)+'」として判定）</span>'
+        : (lk.via==='particle' ? ' <span style="font-size:12.5px;color:var(--ink2)">（助詞を外して「'+esc(lk.key)+'」として判定）</span>' : '');
+      imiHtml='<div class="wc-imi">意味：<b>'+esc(lk.entry.imi)+'</b>'+viaNote+'</div>';
+      if(lk.entry.parts){
+        partsHtml='<div class="dc-sec-label">ことばの部品 — 意味のまとまり</div><div class="syls">'
+          + lk.entry.parts.map(function(s,i){
+              return (i>0?'<span class="syl-join">＋</span>':'')+'<span class="syl"><span class="st" lang="ko">'+esc(s[0])+'</span><span class="sr">'+esc(s[1])+'</span>'+(s[2]?'<span class="sg">'+esc(s[2])+'</span>':'')+'</span>';
+            }).join('')+'</div>';
+      }
+      if(lk.entry.note) partsHtml+='<p class="dc-note"><b>旅メモ：</b>'+esc(lk.entry.note)+'</p>';
+    } else {
+      imiHtml='<div class="wc-imi unknown"><b>辞書にない単語</b> — アプリ内の看板・単語帳辞書に登録がないため、意味は表示していません（推測で意味は作っていません）。読みと分解は下のとおりです。</div>';
+    }
+    var cards = Array.from(word).map(syllableCard).join('');
+    var detail = Array.from(word).map(function(ch){
+      if(!decomposeChar(ch)) return '';
+      var d=decomposeChar(ch);
+      var desc = '初声 '+CHO[d.cho][0]+'（'+CHO[d.cho][1]+'）・中声 '+JUNG[d.jung][0]+'（'+JUNG[d.jung][1]+'）'
+        + (d.jong>0 ? '・終声 '+JONG[d.jong][0]+'（'+JONG[d.jong][1]+' — '+JONG[d.jong][2]+'）' : '・終声なし');
+      return '<p class="dc-note" style="border-top:none;padding-top:4px;margin-top:6px"><b class="kr" lang="ko">'+esc(ch)+'</b>：'+esc(desc)+' — '+esc(CHO[d.cho][2])+'</p>';
+    }).join('');
+    return '<div class="word-card"><div class="wc-top"><span class="wc-kr kr" lang="ko">'+esc(word)+'</span><span class="wc-ro">'+esc(ro)+'</span>'
+      +'<button class="speak-btn" data-speak="'+esc(word)+'">音を聞く</button></div>'
+      + imiHtml + partsHtml
+      +'<div class="dc-sec-label">文字の分解 — 初声・中声・終声（パッチム）</div>'
+      + (cards ? '<div class="sylblock">'+cards+'</div>' : '<div class="charrow">'+Array.from(word).map(jamoChipsForChar).join('')+'</div>')
+      + detail + '</div>';
+  }).join('');
+  labResult.innerHTML = overallHtml + cardsHtml
+  +'<p class="dc-note">読み方の第一歩：初声の子音＋中声の母音で音節の核を作り、終声（パッチム）があれば最後に代表音を添えます。パッチムの次に母音が来ると音がつながる（連音）ので、実際の発音は少し変わることがあります。</p>';
+  Array.prototype.forEach.call(labResult.querySelectorAll('[data-speak]'), function(btn){
+    btn.addEventListener('click', function(){ speak(btn.getAttribute('data-speak')); });
+  });
+}
+document.getElementById('analyzeBtn').addEventListener('click', analyze);
+analyze();
+
+/* ---------- Camera + Photo ---------- */
+var camStream=null, camObjectUrl=null;
+var camVideo=document.getElementById('camVideo'),
+    camCanvas=document.getElementById('camCanvas'),
+    photoImg=document.getElementById('photoImg'),
+    phEmpty=document.getElementById('phEmpty'),
+    photoFrame=document.getElementById('photoFrame'),
+    camStartBtn=document.getElementById('camStartBtn'),
+    camStopBtn=document.getElementById('camStopBtn'),
+    camControls=document.getElementById('camControls'),
+    camCaptureBtn=document.getElementById('camCaptureBtn'),
+    camRetakeBtn=document.getElementById('camRetakeBtn'),
+    camStatus=document.getElementById('camStatus'),
+    camLive=document.getElementById('camLive'),
+    camHint=document.getElementById('camHint');
+
+function setCamStatus(msg, isError){
+  camStatus.textContent=msg||'';
+  camStatus.className='cam-status dock-status'+(isError?' error':'');
+}
+function showEmpty(){
+  phEmpty.style.display='block';
+  camVideo.hidden=true; photoImg.hidden=true; camLive.hidden=true;
+  var cb=document.getElementById('cropBox'), ct=document.getElementById('cropTools'), zr=document.getElementById('zoomRow');
+  if(cb) cb.hidden=true; if(ct) ct.hidden=true; if(zr) zr.hidden=true;
+  var ob=document.getElementById('ocrBtn'); if(ob) ob.hidden=true;
+}
+function showCapturedImage(url){
+  if(camObjectUrl && camObjectUrl!==url){ try{ URL.revokeObjectURL(camObjectUrl); }catch(e){} }
+  camObjectUrl=url;
+  photoImg.src=url; photoImg.hidden=false;
+  camVideo.hidden=true; phEmpty.style.display='none'; camLive.hidden=true;
+  var zr=document.getElementById('zoomRow'); if(zr) zr.hidden=true;
+  /* 「文字を読み取る」は写真が表示されたこのタイミングで初めて出す */
+  var ob=document.getElementById('ocrBtn'); if(ob) ob.hidden=false;
+  if(typeof onPhotoShown==='function') onPhotoShown();
+}
+function stopCamera(silent){
+  if(camStream){ camStream.getTracks().forEach(function(t){ t.stop(); }); camStream=null; }
+  try{ camVideo.srcObject=null; }catch(e){}
+  camVideo.hidden=true; camLive.hidden=true;
+  camStopBtn.hidden=true; camStartBtn.hidden=false;
+  /* ストリームが無いのに撮影ボタンやズームが残ると押せないボタンになるので必ず畳む */
+  camCaptureBtn.hidden=true;
+  var zr=document.getElementById('zoomRow'); if(zr) zr.hidden=true;
+  window.__camZoom=1; window.__nativeZoomApplied=false; camVideo.style.transform='';
+  if(!silent && photoImg.hidden){ showEmpty(); }
+  if(!silent) setCamStatus('');
+}
+async function startCamera(){
+  setCamStatus('');
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    setCamStatus('このブラウザではカメラ起動に対応していません。「写真を選ぶ」からお試しください。', true);
+    return;
+  }
+  photoImg.hidden=true; phEmpty.style.display='none';
+  /* ライブ映像に戻る間は、前の写真用の枠・OCRボタン・結果を畳む */
+  var cb0=document.getElementById('cropBox'), ct0=document.getElementById('cropTools');
+  if(cb0) cb0.hidden=true; if(ct0) ct0.hidden=true;
+  var ob0=document.getElementById('ocrBtn'); if(ob0) ob0.hidden=true;
+  var or0=document.getElementById('ocrResult'); if(or0) or0.hidden=true;
+  var op0=document.getElementById('ocrProgressWrap'); if(op0) op0.hidden=true;
+  camRetakeBtn.textContent='撮り直す';
+  camCaptureBtn.hidden=true; camRetakeBtn.hidden=true;
+  setCamStatus('カメラを起動しています…');
+  try{
+    try{
+      camStream=await navigator.mediaDevices.getUserMedia({ video:{ facingMode:{ ideal:'environment' } }, audio:false });
+    }catch(firstErr){
+      camStream=await navigator.mediaDevices.getUserMedia({ video:true, audio:false });
+    }
+    camVideo.srcObject=camStream;
+    camVideo.hidden=false; camLive.hidden=false;
+    camStartBtn.hidden=true; camStopBtn.hidden=false; camCaptureBtn.hidden=false;
+    if(typeof setupZoom==='function') setupZoom();
+    setCamStatus('看板に合わせて「撮影する」を押してください。遠い文字はズームで寄れます。');
+    try{ await camVideo.play(); }catch(e){}
+    camVideo.scrollIntoView({behavior:'smooth', block:'center'});
+  }catch(err){
+    camVideo.hidden=true; camLive.hidden=true; camCaptureBtn.hidden=true;
+    camStartBtn.hidden=false; camStopBtn.hidden=true;
+    if(photoImg.src){ photoImg.hidden=false; if(typeof onPhotoShown==='function') onPhotoShown(); var obF=document.getElementById('ocrBtn'); if(obF) obF.hidden=false; } else { showEmpty(); }
+    if(err && (err.name==='NotAllowedError' || err.name==='PermissionDeniedError')){
+      setCamStatus('カメラの許可が得られませんでした。ブラウザの設定で許可するか、「写真を選ぶ」を使ってください。', true);
+    }else if(err && (err.name==='NotFoundError' || err.name==='OverconstrainedError')){
+      setCamStatus('使えるカメラが見つかりませんでした。「写真を選ぶ」からお試しください。', true);
+    }else{
+      setCamStatus('カメラを起動できませんでした。「写真を選ぶ」からお試しください。', true);
+    }
+  }
+}
+function capturePhoto(){
+  if(!camStream || camVideo.hidden) return;
+  var w=camVideo.videoWidth, h=camVideo.videoHeight;
+  if(!w || !h){ setCamStatus('映像の準備ができていません。少し待ってからもう一度押してください。', true); return; }
+  var ctx;
+  if(!window.__nativeZoomApplied && window.__camZoom && window.__camZoom>1.01){
+    /* CSSズーム時は中央を切り出して撮影する（端末ズーム非対応時の代替） */
+    var sw=Math.round(w/window.__camZoom), sh=Math.round(h/window.__camZoom);
+    var sx=Math.round((w-sw)/2), sy=Math.round((h-sh)/2);
+    camCanvas.width=sw; camCanvas.height=sh;
+    ctx=camCanvas.getContext('2d');
+    ctx.drawImage(camVideo,sx,sy,sw,sh,0,0,sw,sh);
+  } else {
+    camCanvas.width=w; camCanvas.height=h;
+    ctx=camCanvas.getContext('2d');
+    ctx.drawImage(camVideo,0,0,w,h);
+  }
+  photoFrame.classList.remove('capturing'); void photoFrame.offsetWidth; photoFrame.classList.add('capturing');
+  camCanvas.toBlob(function(blob){
+    if(!blob){ setCamStatus('撮影に失敗しました。もう一度お試しください。', true); return; }
+    var url=URL.createObjectURL(blob);
+    showCapturedImage(url);
+    camCaptureBtn.hidden=true; camRetakeBtn.hidden=false;
+    setCamStatus('撮影しました。「文字を読み取る」を押すと、枠の中の文字を読み取ります。');
+    if(typeof notifyPhotoReadyForOcr==='function') notifyPhotoReadyForOcr();
+    if(camHint) camHint.textContent='撮影できました。次はすぐ上の「文字を読み取る」を押してください。';
+  }, 'image/jpeg', 0.92);
+}
+camStartBtn.addEventListener('click', startCamera);
+camStopBtn.addEventListener('click', function(){
+  stopCamera(false);
+  if(!photoImg.hidden || photoImg.src){ photoImg.hidden=false; phEmpty.style.display='none'; }
+  if(photoImg.src){ camCaptureBtn.hidden=true; camRetakeBtn.hidden=false; setCamStatus('カメラを止めました。撮影した写真はそのまま残っています。'); }
+});
+camCaptureBtn.addEventListener('click', capturePhoto);
+camRetakeBtn.addEventListener('click', function(){
+  photoImg.hidden=true; phEmpty.style.display='none';
+  var cb=document.getElementById('cropBox'), ct=document.getElementById('cropTools');
+  if(cb) cb.hidden=true; if(ct) ct.hidden=true;
+  /* 撮り直し中は写真が無いので「文字を読み取る」を一旦隠し、OCR表示も畳む */
+  var ob=document.getElementById('ocrBtn'); if(ob) ob.hidden=true;
+  var orr=document.getElementById('ocrResult'); if(orr) orr.hidden=true;
+  var opw=document.getElementById('ocrProgressWrap'); if(opw) opw.hidden=true;
+  var os=document.getElementById('ocrStatus'); if(os) os.textContent='';
+  if(camStream){
+    camVideo.hidden=false; camLive.hidden=false;
+    camCaptureBtn.hidden=false; camRetakeBtn.hidden=true;
+    var zr=document.getElementById('zoomRow'); if(zr) zr.hidden=false;
+    setCamStatus('看板に合わせて「撮影する」を押してください。遠い文字はズームで寄れます。');
+  }else{
+    startCamera();
+  }
+});
+document.getElementById('photoPickBtn').addEventListener('click', function(){
+  document.getElementById('photoInput').click();
+});
+document.getElementById('photoInput').addEventListener('change', function(ev){
+  var f=ev.target.files && ev.target.files[0]; if(!f) return;
+  stopCamera(true);
+  camStartBtn.hidden=false; camStopBtn.hidden=true;
+  var url=URL.createObjectURL(f);
+  showCapturedImage(url);
+  camCaptureBtn.hidden=true; camRetakeBtn.hidden=false;
+  camRetakeBtn.textContent='カメラで撮り直す';
+  setCamStatus('写真を表示しました。「文字を読み取る」を押すと、枠の中の文字を読み取ります。');
+  if(typeof notifyPhotoReadyForOcr==='function') notifyPhotoReadyForOcr();
+});
+document.addEventListener('visibilitychange', function(){ if(document.hidden){ stopCamera(true); if(photoImg.hidden) showEmpty(); } });
+window.addEventListener('pagehide', function(){ if(camStream){ camStream.getTracks().forEach(function(t){ t.stop(); }); } });
+
+/* ---------- Crop frame (OCR target area) + camera zoom ---------- */
+var cropBox=document.getElementById('cropBox'), cropTools=document.getElementById('cropTools'),
+    cropResetBtn=document.getElementById('cropResetBtn'),
+    zoomRow=document.getElementById('zoomRow'), zoomRange=document.getElementById('zoomRange'),
+    zoomStatus=document.getElementById('zoomStatus');
+var crop={x:0.06,y:0.14,w:0.88,h:0.56};
+window.__camZoom=1; window.__nativeZoomApplied=false; var zoomTrack=null, nativeZoomOk=false;
+function getImageContentRect(){
+  if(!photoImg || photoImg.hidden || !photoImg.naturalWidth) return null;
+  var fr=photoFrame.getBoundingClientRect(), ir=photoImg.getBoundingClientRect();
+  var scale=Math.min(ir.width/photoImg.naturalWidth, ir.height/photoImg.naturalHeight);
+  var dw=photoImg.naturalWidth*scale, dh=photoImg.naturalHeight*scale;
+  return {left:(ir.left-fr.left)+(ir.width-dw)/2, top:(ir.top-fr.top)+(ir.height-dh)/2, width:dw, height:dh};
+}
+function layoutCrop(){
+  if(!cropBox || cropBox.hidden) return;
+  var r=getImageContentRect(); if(!r) return;
+  cropBox.style.left=(r.left+crop.x*r.width)+'px';
+  cropBox.style.top=(r.top+crop.y*r.height)+'px';
+  cropBox.style.width=(crop.w*r.width)+'px';
+  cropBox.style.height=(crop.h*r.height)+'px';
+}
+function resetCrop(){ crop={x:0.06,y:0.14,w:0.88,h:0.56}; layoutCrop(); }
+function onPhotoShown(){
+  resetCrop();
+  if(cropTools) cropTools.hidden=false;
+  if(cropBox) cropBox.hidden=false;
+  var place=function(){ layoutCrop(); };
+  if(photoImg.complete && photoImg.naturalWidth){ place(); }
+  else { photoImg.addEventListener('load', place, {once:true}); }
+  setTimeout(place, 120); setTimeout(place, 450);
+}
+if(cropResetBtn) cropResetBtn.addEventListener('click', function(){ crop={x:0,y:0,w:1,h:1}; layoutCrop(); });
+window.addEventListener('resize', function(){ layoutCrop(); });
+if(cropBox){
+  var dragState=null;
+  cropBox.addEventListener('pointerdown', function(ev){
+    var r=getImageContentRect(); if(!r) return;
+    var handle=ev.target && ev.target.dataset ? ev.target.dataset.h : null;
+    dragState={mode:handle||'move', hx:handle, startX:ev.clientX, startY:ev.clientY, crop0:{x:crop.x,y:crop.y,w:crop.w,h:crop.h}, rect:r};
+    try{ cropBox.setPointerCapture(ev.pointerId); }catch(e){}
+    ev.preventDefault();
+  });
+  cropBox.addEventListener('pointermove', function(ev){
+    if(!dragState) return;
+    var dx=(ev.clientX-dragState.startX)/dragState.rect.width;
+    var dy=(ev.clientY-dragState.startY)/dragState.rect.height;
+    var c0=dragState.crop0, min=0.12;
+    if(dragState.mode==='move'){
+      crop.x=Math.max(0, Math.min(1-c0.w, c0.x+dx));
+      crop.y=Math.max(0, Math.min(1-c0.h, c0.y+dy));
+    } else {
+      var x1=c0.x, y1=c0.y, x2=c0.x+c0.w, y2=c0.y+c0.h, h=dragState.hx;
+      if(h.indexOf('e')!==-1) x2=Math.max(x1+min, Math.min(1, x2+dx));
+      if(h.indexOf('w')!==-1) x1=Math.min(x2-min, Math.max(0, x1+dx));
+      if(h.indexOf('s')!==-1) y2=Math.max(y1+min, Math.min(1, y2+dy));
+      if(h.indexOf('n')!==-1) y1=Math.min(y2-min, Math.max(0, y1+dy));
+      crop.x=x1; crop.y=y1; crop.w=x2-x1; crop.h=y2-y1;
+    }
+    layoutCrop();
+  });
+  ['pointerup','pointercancel'].forEach(function(t){ cropBox.addEventListener(t, function(){ dragState=null; }); });
+}
+function setupZoom(){
+  window.__camZoom=1; window.__nativeZoomApplied=false; nativeZoomOk=false; zoomTrack=null;
+  if(zoomRange){ zoomRange.value='1'; }
+  if(zoomStatus) zoomStatus.textContent='1.0倍';
+  camVideo.style.transform='';
+  if(zoomRow) zoomRow.hidden=false;
+  try{
+    if(camStream){
+      var tracks=camStream.getVideoTracks();
+      if(tracks && tracks[0]){
+        zoomTrack=tracks[0];
+        var caps=(typeof zoomTrack.getCapabilities==='function') ? zoomTrack.getCapabilities() : null;
+        if(caps && caps.zoom && typeof caps.zoom.max==='number'){
+          nativeZoomOk=true;
+          if(zoomRange){ zoomRange.min=String(caps.zoom.min||1); zoomRange.max=String(Math.min(4, caps.zoom.max)); zoomRange.step=String(caps.zoom.step||0.1); }
+        }
+      }
+    }
+  }catch(e){}
+  if(zoomStatus) zoomStatus.textContent='1.0倍'+(nativeZoomOk?'（端末ズーム）':'');
+}
+if(zoomRange){
+  zoomRange.addEventListener('input', function(){
+    var v=parseFloat(zoomRange.value)||1;
+    window.__camZoom=v;
+    if(zoomStatus) zoomStatus.textContent=v.toFixed(1)+'倍'+(nativeZoomOk?'（端末ズーム）':'');
+    if(nativeZoomOk && zoomTrack && typeof zoomTrack.applyConstraints==='function'){
+      zoomTrack.applyConstraints({advanced:[{zoom:v}]}).then(function(){ window.__nativeZoomApplied=true; camVideo.style.transform=''; })
+      .catch(function(){ window.__nativeZoomApplied=false; camVideo.style.transform='scale('+v+')'; });
+    } else {
+      window.__nativeZoomApplied=false;
+      camVideo.style.transform='scale('+v+')';
+    }
+  });
+}
+function getCroppedOcrCanvas(){
+  return new Promise(function(resolve){
+    if(!photoImg || !photoImg.naturalWidth){ resolve(null); return; }
+    var img=new Image();
+    img.onload=function(){
+      try{
+        var sx=Math.round(crop.x*img.naturalWidth), sy=Math.round(crop.y*img.naturalHeight);
+        var sw=Math.max(8, Math.round(crop.w*img.naturalWidth)), sh=Math.max(8, Math.round(crop.h*img.naturalHeight));
+        var c=document.createElement('canvas'); c.width=sw; c.height=sh;
+        c.getContext('2d').drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh);
+        resolve(c);
+      }catch(e){ resolve(null); }
+    };
+    img.onerror=function(){ resolve(null); };
+    img.src=photoImg.src;
+  });
+}
+
+/* ---------- OCR with Tesseract.js (kor) ---------- */
+var ocrBtn=document.getElementById('ocrBtn'),
+    ocrStatus=document.getElementById('ocrStatus'),
+    ocrProgressWrap=document.getElementById('ocrProgressWrap'),
+    ocrProgressBar=document.getElementById('ocrProgressBar'),
+    ocrProgressText=document.getElementById('ocrProgressText'),
+    ocrResult=document.getElementById('ocrResult');
+var ocrBusy=false, ocrWorker=null, ocrWorkerReady=false;
+function setOcrStatus(msg, isError){
+  if(!ocrStatus) return;
+  ocrStatus.textContent=msg||'';
+  ocrStatus.className='cam-status dock-status'+(isError?' error':'');
+}
+function setOcrProgress(pct, label){
+  var p=Math.max(0, Math.min(100, Math.round(pct||0)));
+  if(ocrProgressBar) ocrProgressBar.style.width=p+'%';
+  if(ocrProgressWrap){
+    var bar=ocrProgressWrap.querySelector('.ocr-progress-bar');
+    if(bar) bar.setAttribute('aria-valuenow', String(p));
+  }
+  if(ocrProgressText) ocrProgressText.textContent=(label?label+' — ':'')+p+'%';
+}
+function notifyPhotoReadyForOcr(){
+  if(ocrBusy) return;
+  if(ocrBtn) ocrBtn.hidden=false;
+  setOcrStatus('写真の準備ができました。「文字を読み取る」を押してください。');
+  if(ocrResult) ocrResult.hidden=true;
+  if(ocrProgressWrap) ocrProgressWrap.hidden=true;
+}
+function extractHangul(text){
+  if(!text) return '';
+  var syllablesOnly=String(text).replace(/[^\uAC00-\uD7A3\s]/g,' ').replace(/\s+/g,' ').trim();
+  if(syllablesOnly) return syllablesOnly;
+  var cleaned=String(text).replace(/[^\uAC00-\uD7A3\u1100-\u11FF\u3130-\u318F\s]/g,' ').replace(/\s+/g,' ').trim();
+  return cleaned;
+}
+function ocrStatusJa(status){
+  if(!status) return '処理中';
+  if(status.indexOf('loading tesseract core')!==-1) return 'OCRエンジンを読み込み中';
+  if(status.indexOf('initializing tesseract')!==-1) return 'OCRエンジンを初期化中';
+  if(status.indexOf('loading language traineddata')!==-1) return '韓国語データ（kor）を読み込み中（初回は時間がかかります）';
+  if(status.indexOf('initializing api')!==-1) return 'OCRの準備中';
+  if(status.indexOf('recognizing text')!==-1) return '文字を読み取り中';
+  return status;
+}
+async function runOcr(){
+  if(ocrBusy) return;
+  var src=(photoImg && photoImg.src && !photoImg.hidden) ? photoImg.src : null;
+  if(!src){
+    setOcrStatus('まず写真を用意してください。', true);
+    if(ocrResult){
+      ocrResult.hidden=false;
+      ocrResult.innerHTML='<b>写真がまだありません</b><br>上の「カメラを起動 → 撮影する」か「写真を選ぶ」で写真を用意してから、「文字を読み取る」を押してください。<br>写真がなくても、下の看板をタップする方法や、手入力での分解はそのまま使えます。';
+    }
+    return;
+  }
+  if(typeof Tesseract==='undefined'){
+    setOcrStatus('OCRライブラリを読み込めませんでした。', true);
+    if(ocrResult){
+      ocrResult.hidden=false;
+      ocrResult.innerHTML='<b>OCRライブラリ（Tesseract.js）を読み込めませんでした</b><br>通信環境を確認して、ページを再読み込みしてからもう一度お試しください。下の入力欄への手入力でも同じ分解ができます。';
+    }
+    return;
+  }
+  ocrBusy=true;
+  if(ocrBtn){ ocrBtn.disabled=true; ocrBtn.textContent='読み取り中…'; }
+  if(ocrResult) ocrResult.hidden=true;
+  if(ocrProgressWrap) ocrProgressWrap.hidden=false;
+  setOcrProgress(0,'準備中');
+  setOcrStatus('読み取り範囲の枠の中だけを読み取ります。初回は韓国語データの読み込みで時間がかかります。');
+  try{
+    var ocrSource=src;
+    if(typeof getCroppedOcrCanvas==='function'){
+      var croppedCanvas=await getCroppedOcrCanvas();
+      if(croppedCanvas) ocrSource=croppedCanvas;
+    }
+    var resultText='';
+    if(typeof Tesseract.createWorker==='function'){
+      if(!ocrWorker){
+        ocrWorker=await Tesseract.createWorker('kor', 1, {
+          logger:function(m){
+            if(m && typeof m.progress==='number'){
+              var pct=m.progress*100;
+              var label=ocrStatusJa(m.status||'');
+              setOcrProgress(pct, label);
+              setOcrStatus(label+'… '+Math.round(pct)+'%');
+            } else if(m && m.status){
+              setOcrStatus(ocrStatusJa(m.status)+'…');
+            }
+          }
+        });
+        ocrWorkerReady=true;
+      } else {
+        setOcrProgress(25,'文字を読み取り中');
+        setOcrStatus('文字を読み取り中…');
+      }
+      var res=await ocrWorker.recognize(ocrSource);
+      resultText=(res && res.data && res.data.text) ? res.data.text : '';
+      setOcrProgress(100,'完了');
+    } else if(typeof Tesseract.recognize==='function'){
+      var res2=await Tesseract.recognize(ocrSource, 'kor', {
+        logger:function(m){
+          if(m && typeof m.progress==='number'){
+            var pct2=m.progress*100;
+            var label2=ocrStatusJa(m.status||'');
+            setOcrProgress(pct2, label2);
+            setOcrStatus(label2+'… '+Math.round(pct2)+'%');
+          }
+        }
+      });
+      resultText=(res2 && res2.data && res2.data.text) ? res2.data.text : '';
+      setOcrProgress(100,'完了');
+    } else {
+      throw new Error('Tesseract API not available');
+    }
+    var hangul=extractHangul(resultText);
+    if(!hangul || hangul.replace(/\s/g,'').length===0){
+      setOcrStatus('ハングルが検出できませんでした。', true);
+      setOcrProgress(100,'完了（ハングルなし）');
+      if(ocrResult){
+        ocrResult.hidden=false;
+        ocrResult.innerHTML='<b>枠の中からハングルが検出できませんでした</b><br>読み取り範囲の枠が読みたい文字にかかっているか確認してください。写真が暗い・文字が小さい・斜め・装飾が強いと、Tesseractでは読み取れないことがあります。枠を文字にぴったり合わせる、明るい場所で文字が大きくまっすぐ写るように撮り直す、ズームで寄る、などで改善することがあります。<br><b>手入力でも分解できます：</b>下の入力欄にハングルを打ち込んで「分解する」を押すか、下の「看板と単語帳の早見表」から選んでタップしてください。';
+      }
+    } else {
+      labInput.value=hangul;
+      analyze();
+      setOcrStatus('読み取りました。下の分解結果を確認してください。');
+      setOcrProgress(100,'完了');
+      if(ocrResult){
+        ocrResult.hidden=false;
+        ocrResult.innerHTML='<div style="font-size:12px;font-weight:900;letter-spacing:.07em;color:var(--ink2)">読み取ったハングル（枠の中だけ）— 分解ラボへ自動入力済み</div><div class="kr" lang="ko">'+esc(hangul)+'</div><div style="font-size:13px;color:var(--ink2);margin-top:6px">そのまま下で、単語ごとの分解・読み・意味と全体の意味を表示しました。読み間違いがあれば、入力欄で直して「分解する」を押し直してください。写真は外部に送らず、この端末の中で処理しました。</div>';
+      }
+      setTimeout(function(){ try{ document.getElementById('labResult').scrollIntoView({behavior:'smooth', block:'nearest'}); }catch(e){} }, 350);
+    }
+  }catch(err){
+    try{ console.error(err); }catch(e){}
+    setOcrStatus('読み取りに失敗しました。', true);
+    if(ocrResult){
+      ocrResult.hidden=false;
+      ocrResult.innerHTML='<b>読み取りに失敗しました</b><br>通信環境（初回の言語データ取得時）や写真の状態で失敗することがあります。もう一度試すか、撮り直してみてください。<br><b>手入力でも分解できます：</b>下の入力欄にハングルを打ち込んで「分解する」を押してください。';
+    }
+    /* 次回はワーカーを作り直せるようにリセット */
+    if(ocrWorker && !ocrWorkerReady){
+      try{ await ocrWorker.terminate(); }catch(e){}
+      ocrWorker=null;
+    }
+  } finally {
+    ocrBusy=false;
+    if(ocrBtn){ ocrBtn.disabled=false; ocrBtn.textContent='文字を読み取る'; }
+  }
+}
+if(ocrBtn) ocrBtn.addEventListener('click', runOcr);
+
+/* ================= Wordbook ================= */
+var wbGrid=document.getElementById('wbGrid');
+WORDS.forEach(function(w){
+  var b=document.createElement('button');
+  b.className='wb';
+  b.innerHTML='<span class="w-kr" lang="ko">'+w.kr+'</span><span class="w-ro">'+w.ro+'</span><span class="w-imi">'+w.imi+'</span>';
+  b.addEventListener('click',function(){
+    showWord(w.id, false);
+    document.getElementById('lens').scrollIntoView({behavior:'smooth'});
+    setTimeout(function(){ decompEl.scrollIntoView({behavior:'smooth', block:'nearest'}); }, 350);
+  });
+  wbGrid.appendChild(b);
+});
+</script>
+</div>
+</body>
+</html>
