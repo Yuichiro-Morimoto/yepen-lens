@@ -1168,7 +1168,8 @@ function analyze(){
       + detail + '</div>';
   }).join('');
   labResult.innerHTML = overallHtml + cardsHtml
-  +'<p class="dc-note">読み方の第一歩：初声の子音＋中声の母音で音節の核を作り、終声（パッチム）があれば最後に代表音を添えます。パッチムの次に母音が来ると音がつながる（連音）ので、実際の発音は少し変わることがあります。</p>';
+  +'<p class="dc-note">読み方の第一歩：初声の子音＋中声の母音で音節の核を作り、終声（パッチム）があれば最後に代表音を添えます。パッチムの次に母音が来ると音がつながる（連音）ので、実際の発音は少し変わることがあります。</p>'
+  +'<p class="dc-note" style="margin-top:10px">この分解の仕組みは本『<a href="https://www.amazon.co.jp/dp/B0HSKHJCMD?tag=newplain01-22" target="_blank" rel="sponsored noopener">アルファベットで読むハングル</a>』で体系化されています。<span style="font-size:11px;color:var(--ink2)">※Amazonへのリンクはアフィリエイトリンクです</span></p>';
   Array.prototype.forEach.call(labResult.querySelectorAll('[data-speak]'), function(btn){
     btn.addEventListener('click', function(){ speak(btn.getAttribute('data-speak')); });
   });
