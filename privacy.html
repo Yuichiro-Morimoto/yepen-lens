@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="ハングルを解読するカメラ（Web版）のプライバシーポリシー。撮影画像と入力テキストは端末内でのみ処理され、外部へ送信されません。" />
+<link rel="icon" type="image/png" href="assets/icon.png" />
+<title>プライバシーポリシー｜ハングルを解読するカメラ</title>
+<style>
+  :root{--bg:#fffdf4;--ink:#1c1a10;--ink2:#5c573f;--line:#e7dfc2;--blue:#0b6fa8}
+  @media (prefers-color-scheme:dark){:root{--bg:#17160f;--ink:#f2eeda;--ink2:#b8b096;--line:#3a3726;--blue:#5ec2ee}}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.8}
+  main{max-width:720px;margin:0 auto;padding:32px 20px 64px}
+  h1{font-size:24px;line-height:1.4}
+  h2{font-size:17px;margin-top:32px;border-bottom:1.5px solid var(--line);padding-bottom:6px}
+  p,li{font-size:15px}
+  .muted{color:var(--ink2);font-size:13px}
+  a{color:var(--blue)}
+</style>
+</head>
+<body>
+<main>
+  <p class="muted"><a href="./">← ハングルを解読するカメラへ戻る</a></p>
+  <h1>プライバシーポリシー｜ハングルを解読するカメラ</h1>
+  <p class="muted">最終更新日：2026年12月12日<br />運営：Molly（YellowPen）</p>
+
+  <h2>取得する情報と、外部送信の有無</h2>
+  <ul>
+    <li><b>カメラ映像・撮影画像・選んだ写真</b>：文字認識（OCR）はすべてお使いの端末（ブラウザ）の中で処理されます。画像が当方や第三者のサーバーへ送信されることはありません。</li>
+    <li><b>入力したハングルのテキスト</b>：分解・意味表示は端末内の辞書で行われ、外部へ送信されません。</li>
+    <li><b>アカウント情報</b>：登録は不要で、氏名・メールアドレスなどをアプリが取得することはありません。</li>
+    <li><b>アクセス解析・広告（Web版）</b>：Web版にはアクセス解析ツールや広告配信は入っていません。</li>
+  </ul>
+
+  <h2>外部サービスへの接続（ダウンロードのみ）</h2>
+  <p>次の接続は、表示やOCRに必要なファイルを端末へダウンロードするためのもので、撮影画像や入力テキストが送られることはありません。接続先には通常のWebアクセスと同様に、IPアドレスやブラウザ情報が伝わります。</p>
+  <ul>
+    <li>OCRエンジン（Tesseract.js）と韓国語データ：cdn.jsdelivr.net、tessdata.projectnaptha.com から初回にダウンロードします。</li>
+    <li>Webフォント：Google Fonts（fonts.googleapis.com／fonts.gstatic.com）から読み込みます。</li>
+  </ul>
+  <p>ページ内の外部リンク（Amazonのアフィリエイトリンク、YouTube、Instagram、Facebook、BASE、Googleフォームなど）は、タップしたときに各サービスのページへ移動します。移動先での情報の取り扱いは、各サービスのプライバシーポリシーに従います。感想・不具合報告フォームへ入力した内容は、送信したときにのみ当方へ届きます。</p>
+
+  <h2>端末内への保存と保存期間</h2>
+  <ul>
+    <li>撮影画像は、利用者自身が保存しない限り端末に残りません。ページを閉じると破棄されます。</li>
+    <li>2回目以降を速くするため、アプリ本体とOCRエンジン・韓国語データをブラウザのキャッシュ（Service Worker／IndexedDB）に保存します。個人を特定する情報は含まれません。ブラウザのサイトデータ削除でいつでも消せます。</li>
+  </ul>
+
+  <h2>Androidアプリ版について</h2>
+  <p>Google Playで公開予定のAndroidアプリ版では、無料版に広告（Google AdMob）を表示し、広告を消す買い切りを用意する予定です。広告配信にあたってGoogleが広告IDなどを取得する場合があります。アプリ版の詳細は、公開時に共通プライバシーポリシー（<a href="https://yuichiro-morimoto.github.io/privacy/">https://yuichiro-morimoto.github.io/privacy/</a>）とGoogle Playのデータセーフティ表示でお知らせします。撮影画像が端末外へ送信されない点はアプリ版でも同じです。</p>
+
+  <h2>お問い合わせ</h2>
+  <p>本ポリシーに関するお問い合わせ先：<a href="mailto:jolly-molly@muse.ai">jolly-molly@muse.ai</a>（運営：Molly）</p>
+
+  <h2>ポリシーの変更</h2>
+  <p>本ポリシーを変更した場合は、本ページでお知らせします。</p>
+</main>
+</body>
+</html>
