@@ -297,7 +297,7 @@ var DICT_FOOD=[
 ['갈비탕','galbitang','カルビタン'],['미역국','miyeokguk','ワカメスープ'],
 ['된장','doenjang','テンジャン（味噌）'],['간장','ganjang','醤油'],['고추장','gochujang','コチュジャン'],
 ['소금','sogeum','塩'],['설탕','seoltang','砂糖'],['후추','huchu','こしょう'],['기름','gireum','油'],
-['물','mul','水'],['우유','uyu','牛乳'],['커피','keopi','コーヒー'],['차','cha','お茶'],['녹차','nokcha','緑茶'],['홍차','hongcha','紅茶'],
+['물','mul','水'],['우유','uyu','牛乳'],['커피','keopi','コーヒー'],['차','cha','車・お茶'],['녹차','nokcha','緑茶'],['홍차','hongcha','紅茶'],
 ['주스','juseu','ジュース'],['콜라','kolla','コーラ'],['사이다','saida','サイダー'],['맥주','maekju','ビール'],['소주','soju','ソジュ（焼酎）'],
 ['막걸리','makgeolli','マッコリ'],['와인','wain','ワイン'],['술','sul','お酒'],['음료','eumnyo','飲み物'],
 ['메뉴','menyu','メニュー'],['주문','jumun','注文'],['계산','gyesan','お会計'],['계산서','gyesanseo','お会計の伝票'],['영수증','yeongsujeung','レシート'],
@@ -318,9 +318,9 @@ var DICT_TRANS=[
 ['비행기','bihaenggi','飛行機'],['공항','gonghang','空港'],['자전거','jajeongeo','自転車'],['오토바이','otobai','バイク'],['자동차','jadongcha','自動車・車'],
 ['길','gil','道'],['거리','geori','通り・距離'],['다리','dari','橋（脚の意味も）'],['터널','teoneol','トンネル'],['사거리','sageori','交差点'],
 ['횡단보도','hoengdanbodo','横断歩道'],['신호등','sinhodung','信号'],['왼쪽','oenjjok','左'],['오른쪽','oreunjjok','右'],
-['앞','ap','前'],['뒤','dwi','後ろ'],['옆','yeop','横・となり'],['위','wi','上'],['아래','arae','下'],['안','an','中・内側'],['밖','bak','外'],
+['앞','ap','前'],['뒤','dwi','後ろ'],['옆','yeop','横・となり'],['위','wi','上'],['아래','arae','下'],['안','an','中・内側（否定の「〜ない」も）'],['밖','bak','外'],
 ['근처','geuncheo','近く・付近'],['맞은편','majeunpyeon','向かい側'],['직진','jikjin','直進'],['우회전','uhoejeon','右折'],['좌회전','jwahoejeon','左折'],
-['정류장','jeongnyujang','停留所'],['승강장','seunggangjang','乗り場・ホーム'],['개찰구','gaechalgu','改札口'],['매표소','maepyoso','切符売り場'],
+['정류장','jeongnyujang','バス停・停留所'],['승강장','seunggangjang','乗り場・ホーム'],['개찰구','gaechalgu','改札口'],['매표소','maepyoso','切符売り場'],
 ['표','pyo','切符・表'],['승차권','seungchagwon','乗車券'],['환승역','hwanseungyeok','乗り換え駅'],['종점','jongjeom','終点'],
 ['방면','bangmyeon','〜方面'],['호선','hoseon','〜号線'],['급행','geuphaeng','急行'],['완행','wanhaeng','各駅停車'],
 ['첫차','cheotcha','始発'],['막차','makcha','終電・最終便'],['시간표','siganpyo','時刻表'],['노선도','noseondo','路線図'],
@@ -340,7 +340,7 @@ var DICT_SHOP=[
 ['셔츠','syeocheu','シャツ'],['티셔츠','tisyeocheu','Tシャツ'],['코트','koteu','コート'],['모자','moja','帽子'],['가방','gabang','かばん・バッグ'],
 ['지갑','jigap','財布'],['시계','sigye','時計'],['안경','angyeong','メガネ'],['우산','usan','傘'],['장갑','janggap','手袋'],['목도리','mokdori','マフラー'],
 ['화장품','hwajangpum','化粧品'],['향수','hyangsu','香水'],['비누','binu','石けん'],['샴푸','syampu','シャンプー'],
-['칫솔','chitsol','歯ブラシ'],['치약','chiyak','歯みがき粉'],['수건','sugeon','タオル'],['기념품','ginyeompum','お土産・記念品'],['선물','seonmul','プレゼント'],
+['칫솔','chitsol','歯ブラシ'],['치약','chiyak','歯みがき粉'],['수건','sugeon','タオル'],['기념품','ginyeompum','お土産・記念品'],['선물','seonmul','プレゼント・贈り物'],
 ['가격','gagyeok','価格'],['값','gap','値段'],['세일','seil','セール'],['무료','muryo','無料'],['유료','yuryo','有料'],
 ['현금','hyeongeum','現金'],['카드','kadeu','カード'],['신용카드','sinyongkadeu','クレジットカード'],['동전','dongjeon','小銭'],['지폐','jipye','紙幣'],
 ['거스름돈','geoseureumdon','おつり'],['교환','gyohwan','交換'],['환불','hwanbul','返金'],['반품','banpum','返品'],
@@ -349,7 +349,7 @@ var DICT_SHOP=[
 ['초록색','choroksaek','緑'],['분홍색','bunhongsaek','ピンク'],['보라색','borasaek','紫'],['회색','hoesaek','グレー'],['갈색','galsaek','茶色'],['주황색','juhwangsaek','オレンジ色'],
 ['큰','keun','大きい'],['작은','jageun','小さい'],['긴','gin','長い'],['짧은','jjalbeun','短い'],['무거운','mugeoun','重い'],['가벼운','gabyeoun','軽い'],
 ['새것','saegeot','新品'],['중고','junggo','中古'],['품질','pumjil','品質'],['인기','ingi','人気'],['추천','chucheon','おすすめ'],
-['봉투','bongtu','袋'],['계산대','gyesandae','レジ'],['직원','jigwon','店員・スタッフ'],['손님','sonnim','お客さん'],
+['봉투','bongtu','袋・封筒'],['계산대','gyesandae','レジ'],['직원','jigwon','店員・スタッフ'],['손님','sonnim','お客さん'],
 ['영업시간','yeongeopsigan','営業時間'],['오픈','opeun','オープン・開店'],['면세','myeonse','免税'],['면세점','myeonsejeom','免税店'],
 ['비싼','bissan','高い（値段）'],['싼','ssan','安い'],['쇼핑','syoping','買い物・ショッピング'],['장바구니','jangbaguni','買い物かご'],['카트','kateu','カート']
 ];
@@ -428,11 +428,43 @@ var DICT_BASICS=[
 ['시','si','〜時'],['분','bun','〜分'],['시간','sigan','時間'],['하루','haru','1日'],['주','ju','〜週'],['달','dal','〜月（期間）'],['년','nyeon','〜年'],['요일','yoil','曜日'],
 ['월요일','woryoil','月曜日'],['화요일','hwayoil','火曜日'],['수요일','suyoil','水曜日'],['목요일','mogyoil','木曜日'],
 ['금요일','geumyoil','金曜日'],['토요일','toyoil','土曜日'],['일요일','iryoil','日曜日'],
-['아침','achim','朝'],['점심','jeomsim','昼・昼食'],['저녁','jeonyeok','夕方・夕食'],['밤','bam','夜'],
+['아침','achim','朝・朝食'],['점심','jeomsim','昼・昼食'],['저녁','jeonyeok','夕方・夕食'],['밤','bam','夜'],
 ['오전','ojeon','午前'],['오후','ohu','午後'],['주말','jumal','週末'],['평일','pyeongil','平日'],['매일','maeil','毎日'],
 ['작년','jangnyeon','去年'],['올해','olhae','今年'],['내년','naenyeon','来年']
 ];
-[DICT_BASICS,DICT_FOOD,DICT_TRANS,DICT_SHOP,DICT_HOTEL,DICT_SIGNS,DICT_EMERG].forEach(function(list){
+var DICT_EXPANSION=[
+['골목','golmok','路地'],['건물','geonmul','建物'],['층','cheung','階'],
+['책','chaek','本'],['카페','kape','カフェ'],['달콤한','dalkomhan','甘い'],
+['짠','jjan','塩辛い'],['뜨거운','tteugeoun','熱い'],['차가운','chagaun','冷たい'],
+['맛있다','masitda','美味しい'],['열림','yeolrim','開いている'],['닫힘','dathim','閉まっている'],
+['정보','jeongbo','情報'],['문의','munui','問い合わせ'],['전화','jeonhwa','電話'],
+['번호','beonho','番号'],['주소','juso','住所'],['가까운','gakkaun','近い'],
+['먼','meon','遠い'],['사람','saram','人'],['아이','ai','子ども'],
+['친구','chingu','友達'],['가족','gajok','家族'],['선생님','seonsaengnim','先生'],
+['학생','haksaeng','学生'],['의사','uisa','医師'],['이름','ireum','名前'],
+['나이','nai','年齢'],['나라','nara','国'],['서울','seoul','ソウル'],
+['부산','busan','釜山'],['제주','jeju','済州'],['언어','eoneo','言語'],
+['말','mal','言葉'],['글자','geulja','文字'],['음악','eumak','音楽'],
+['영화','yeonghwa','映画'],['노래','norae','歌'],['여행','yeohaeng','旅行'],
+['돈','don','お金'],['새로운','saeroun','新しい'],['오래된','oraedoen','古い・長年続く（老舗の）'],
+['좋은','joeun','良い'],['나쁜','nappeun','悪い'],['빠른','ppareun','速い・早い'],
+['느린','neurin','遅い'],['쉬운','swiun','易しい'],['어려운','eoryeoun','難しい'],
+['재미있는','jaemiinneun','面白い'],['예쁜','yeppeun','きれいな・可愛い'],['깨끗한','kkaekkeuthan','きれいな・清潔な'],
+['조용한','joyonghan','静かな'],['시끄러운','sikkeureoun','うるさい'],['바쁜','bappeun','忙しい'],
+['피곤한','pigonhan','疲れた'],['아픈','apeun','痛い・病気の'],['배고픈','baegopeun','お腹が空いた'],
+['목마른','mokmareun','喉が渇いた'],['가다','gada','行く'],['오다','oda','来る'],
+['먹다','meokda','食べる'],['마시다','masida','飲む'],['보다','boda','見る'],
+['듣다','deutda','聞く'],['말하다','malhada','話す'],['읽다','ikda','読む'],
+['쓰다','sseuda','書く・使う・苦い・かぶる／かける'],['사다','sada','買う'],['팔다','palda','売る'],
+['만나다','mannada','会う'],['기다리다','gidarida','待つ'],['앉다','anda','座る'],
+['서다','seoda','立つ・止まる'],['걷다','geotda','歩く'],['뛰다','ttwida','走る・跳ぶ'],
+['자다','jada','寝る'],['일어나다','ireonada','起きる'],['일하다','ilhada','働く'],
+['공부하다','gongbuhada','勉強する'],['운동하다','undonghada','運動する'],['사랑하다','saranghada','愛する'],
+['좋아하다','joahada','好きだ'],['싫어하다','sireohada','嫌いだ'],['알다','alda','知っている'],
+['모르다','moreuda','知らない'],['있다','itda','ある・いる'],['없다','eopda','ない・いない'],
+['하다','hada','する'],['되다','doeda','なる・できる・よい']
+];
+[DICT_BASICS,DICT_FOOD,DICT_TRANS,DICT_SHOP,DICT_HOTEL,DICT_SIGNS,DICT_EMERG,DICT_EXPANSION].forEach(function(list){
   list.forEach(function(e){ if(!DICT[e[0]]) DICT[e[0]]={ro:e[1], imi:e[2], parts:null, note:null}; });
 });
 function cleanToken(t){ return String(t||'').replace(/^[.,!?。？！·:;()"“”'']+|[.,!?。？！·:;()"“”'']+$/g,''); }
@@ -450,16 +482,51 @@ function romanizeWord(word){
 /* Trailing particles stripped to reach the dictionary stem (longest first).
    A hit is only returned when the remaining stem itself is in DICT, and
    stripping is repeated so stacked particles (에서는 等) also resolve. */
-var PARTICLES=['에서는','에서','에게','으로','부터','까지','한테','이랑','이나','은','는','이','가','을','를','에','로','와','과','도','만','의','랑','나'];
+/* Particles are shown as their own items: reading + role in Japanese.
+   Sentence translation is not the goal; word-by-word and particle-by-particle
+   reading + meaning is (2026-12-24). */
+var PARTICLE_INFO={
+ '에서는':['eseoneun','助詞：〜では（場所・場面＋主題）'],
+ '에게서':['egeseo','助詞：〜から（人）'],
+ '한테서':['hanteseo','助詞：〜から（人・くだけた言い方）'],
+ '에서':['eseo','助詞：〜で／〜から（場所・起点）'],
+ '에게':['ege','助詞：〜に（人）'],
+ '한테':['hante','助詞：〜に（人・くだけた言い方）'],
+ '으로':['euro','助詞：〜へ／〜で（方向・手段）'],
+ '부터':['buteo','助詞：〜から（起点）'],
+ '까지':['kkaji','助詞：〜まで'],
+ '이랑':['irang','助詞：〜と（くだけた言い方）'],
+ '이나':['ina','助詞：〜や／〜でも'],
+ '은':['eun','助詞：〜は（主題）'],
+ '는':['neun','助詞：〜は（主題）'],
+ '이':['i','助詞：〜が（主語）'],
+ '가':['ga','助詞：〜が（主語）'],
+ '을':['eul','助詞：〜を（目的語）'],
+ '를':['reul','助詞：〜を（目的語）'],
+ '에':['e','助詞：〜に／〜へ（場所・時間）'],
+ '로':['ro','助詞：〜へ／〜で（方向・手段）'],
+ '와':['wa','助詞：〜と'],
+ '과':['gwa','助詞：〜と'],
+ '도':['do','助詞：〜も'],
+ '만':['man','助詞：〜だけ'],
+ '의':['ui','助詞：〜の'],
+ '랑':['rang','助詞：〜と（くだけた言い方）'],
+ '나':['na','助詞：〜や／〜でも']
+};
+var PARTICLES=Object.keys(PARTICLE_INFO);
+function particleParts(list){
+  return (list||[]).map(function(p){ return [p, PARTICLE_INFO[p][0], PARTICLE_INFO[p][1]]; });
+}
 function stripParticleLookup(t){
-  var cur=t;
+  var cur=t, found=[];
   for(var iter=0; iter<3; iter++){
     var stripped=false;
     for(var i=0;i<PARTICLES.length;i++){
       var p=PARTICLES[i];
       if(cur.length>p.length && cur.slice(cur.length-p.length)===p){
         var stem=cur.slice(0, cur.length-p.length);
-        if(DICT[stem]) return {key:stem, entry:DICT[stem], via:'particle'};
+        found.unshift(p);
+        if(DICT[stem]) return {key:stem, entry:DICT[stem], via:'particle', particles:found};
         cur=stem; stripped=true; break;
       }
     }
@@ -470,13 +537,18 @@ function stripParticleLookup(t){
 function lookupWord(token){
   var t=cleanToken(token);
   if(!t) return null;
-  if(DICT[t]) return {key:t, entry:DICT[t], via:'exact'};
+  if(PARTICLE_INFO[t] && !DICT[t]) return {key:t, entry:{ro:PARTICLE_INFO[t][0], imi:PARTICLE_INFO[t][1], parts:null, note:null}, via:'particle-only', particles:[]};
+  if(DICT[t]) return {key:t, entry:DICT[t], via:'exact', particles:[]};
   var sp=stripParticleLookup(t);
   if(sp) return sp;
   /* longest known word contained at the start of the token (e.g. followed by a particle/ending) */
   var best=null;
   Object.keys(DICT).forEach(function(k){ if(t.indexOf(k)===0 && t.length>k.length && (!best || k.length>best.length)) best=k; });
-  if(best) return {key:best, entry:DICT[best], via:'prefix'};
+  if(best){
+    var rest=t.slice(best.length);
+    var restParts=PARTICLE_INFO[rest] ? [rest] : [];
+    return {key:best, entry:DICT[best], via:'prefix', particles:restParts, rest:restParts.length?'':rest};
+  }
   return null;
 }
 function overallBox(label, text, note, small){
@@ -512,7 +584,7 @@ function analyze(){
     var known=[], unknownCount=0;
     words.forEach(function(wd){
       var lk=lookupWord(wd);
-      if(lk) known.push({token:wd, imi:lk.entry.imi});
+      if(lk) known.push({token:wd, imi:lk.entry.imi + (lk.particles&&lk.particles.length ? ' ＋ '+particleParts(lk.particles).map(function(p){return p[0]+'＝'+p[2];}).join(' ＋ ') : '')});
       else unknownCount++;
     });
     if(known.length && words.length>1){
@@ -545,11 +617,18 @@ function analyze(){
       imiEl.appendChild(document.createTextNode('意味：'));
       imiEl.appendChild(el('b',null,lk.entry.imi));
       if(lk.via==='prefix' || lk.via==='particle'){
-        var via=el('span',null,' （'+(lk.via==='particle'?'助詞を外して':'')+'「'+lk.key+'」として判定）');
+        var via=el('span',null,' （「'+lk.key+'」として判定）');
         via.style.fontSize='12.5px'; via.style.color='var(--ink2)';
         imiEl.appendChild(via);
       }
       card.appendChild(imiEl);
+      if(lk.particles && lk.particles.length){
+        card.appendChild(el('div','dc-sec-label','単語＋助詞の分解 — 読み方と和訳'));
+        card.appendChild(sylPartsEl([[lk.key, lk.entry.ro, lk.entry.imi]].concat(particleParts(lk.particles))));
+      } else if(lk.via==='particle-only'){
+        card.appendChild(el('div','dc-sec-label','助詞 — 読み方と役割'));
+        card.appendChild(sylPartsEl([[lk.key, lk.entry.ro, lk.entry.imi]]));
+      }
       if(lk.entry.parts){
         card.appendChild(el('div','dc-sec-label','ことばの部品 — 意味のまとまり'));
         card.appendChild(sylPartsEl(lk.entry.parts));

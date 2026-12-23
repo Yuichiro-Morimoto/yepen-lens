@@ -4,7 +4,7 @@
    - OCR engine / Korean language data / fonts (CDN): cache-first, so the
      first download is reused and OCR keeps working offline afterwards.
    Photos and typed text are never cached or sent anywhere by this worker. */
-var CACHE = 'yepen-lens-v1';
+var CACHE = 'yepen-lens-v2';
 var SHELL = ['./', 'index.html', 'app.js', 'privacy.html', 'assets/icon.png', 'assets/book-hangul.jpg'];
 var RUNTIME_HOSTS = [
   'cdn.jsdelivr.net',

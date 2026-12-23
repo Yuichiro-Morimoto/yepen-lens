@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="ハングルを解読するカメラ（韓国語版）は、韓国の看板やメニューをカメラで撮ると、ハングルを初声・中声・終声（パッチム）に分解し、アルファベット読みと意味を表示する無料Webアプリです。韓国語の看板の読み方やハングルを読めるようになりたい人向けに、翻訳して終わらず読み方も学べる「勉強しながら翻訳できるレンズ」です。内蔵辞書622語、写真は端末外に送信されません。" />
+<meta name="description" content="ハングルを解読するカメラ（韓国語版）は、韓国の看板やメニューをカメラで撮ると、ハングルを初声・中声・終声（パッチム）に分解し、アルファベット読みと意味を表示する無料Webアプリです。韓国語の看板の読み方やハングルを読めるようになりたい人向けに、翻訳して終わらず読み方も学べる「勉強しながら翻訳できるレンズ」です。内蔵辞書711語と助詞26種、写真は端末外に送信されません。" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="author" content="YellowPen（もりー / Molly）" />
 <link rel="canonical" href="https://yuichiro-morimoto.github.io/yepen-lens/" />
@@ -39,7 +39,7 @@
       "isAccessibleForFree": true,
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
       "description": "韓国の看板やメニューをカメラで撮ると、ハングルを初声・中声・終声（パッチム）に分解し、アルファベット読みと意味を表示する無料Webアプリ。勉強しながら翻訳できるレンズ。",
-      "featureList": ["Tesseract.js韓国語OCR", "読み取り範囲の枠（ドラッグ・リサイズ＋ズーム）", "ハングルの初声・中声・終声への分解", "内蔵辞書622語による単語ごと＋全体の意味表示", "写真は端末外に送信しないブラウザ内処理"],
+      "featureList": ["Tesseract.js韓国語OCR", "読み取り範囲の枠（ドラッグ・リサイズ＋ズーム）", "ハングルの初声・中声・終声への分解", "内蔵辞書711語と助詞26種による単語・助詞ごとの読みと意味表示", "写真は端末外に送信しないブラウザ内処理"],
       "author": { "@type": "Person", "name": "もりー (Molly)", "brand": { "@type": "Brand", "name": "YellowPen" } },
       "publisher": { "@type": "Brand", "name": "YellowPen" }
     },
@@ -50,7 +50,7 @@
         { "@type": "Question", "name": "ハングルを解読するカメラ（韓国語版）とは何ですか？", "acceptedAnswer": { "@type": "Answer", "text": "旅先の看板やメニューをカメラで撮ると、ハングルを初声・中声・終声（パッチム）に分解し、アルファベット読みと意味を重ねて表示する無料Webアプリです。運営は語学ブランドYellowPen（もりー / Molly）です。" } },
         { "@type": "Question", "name": "普通の翻訳アプリと何が違いますか？", "acceptedAnswer": { "@type": "Answer", "text": "翻訳結果だけを表示せず、なぜそう読むのかをハングルの部品（初声・中声・終声）で示す点が違います。位置づけは「勉強しながら翻訳できるレンズ」で、次に似た看板を見たときに自分で読めるようになることを目指します。" } },
         { "@type": "Question", "name": "使い方は？ 無料ですか？ 写真は送信されますか？", "acceptedAnswer": { "@type": "Answer", "text": "カメラを起動して看板を撮り、黄色い枠で読み取り範囲を絞って「文字を読み取る」を押します。無料で登録不要です。OCRはTesseract.jsでブラウザ内処理され、写真は端末の外に送信されません。" } },
-        { "@type": "Question", "name": "辞書にない単語の意味はどう表示されますか？", "acceptedAnswer": { "@type": "Answer", "text": "内蔵辞書622語にない単語は、意味を推測して表示しません。ハングルの分解とアルファベット読みは表示されるため、部品から読みを確認できます。" } }
+        { "@type": "Question", "name": "辞書にない単語の意味はどう表示されますか？", "acceptedAnswer": { "@type": "Answer", "text": "内蔵辞書711語にない単語は、意味を推測して表示しません。ハングルの分解とアルファベット読みは表示されるため、部品から読みを確認できます。" } }
       ]
     }
   ]
@@ -686,7 +686,7 @@
       <p><b>ハングルを解読するカメラ（韓国語版）とは何ですか？</b><br>旅先の看板やメニューをカメラで撮ると、ハングルを初声・中声・終声（パッチム）に分解し、アルファベット読みと意味を重ねて表示する無料Webアプリです。運営は語学ブランドYellowPen（もりー / Molly）です。</p>
       <p><b>普通の翻訳アプリと何が違いますか？</b><br>翻訳結果だけを表示せず、なぜそう読むのかをハングルの部品（初声・中声・終声）で示す点が違います。位置づけは「勉強しながら翻訳できるレンズ」で、次に似た看板を見たときに自分で読めるようになることを目指します。</p>
       <p><b>使い方は？ 無料ですか？ 写真は送信されますか？</b><br>カメラを起動して看板を撮り、黄色い枠で読み取り範囲を絞って「文字を読み取る」を押します。無料で登録不要です。OCRはTesseract.jsでブラウザ内処理され、写真は端末の外に送信されません。</p>
-      <p><b>辞書にない単語の意味はどう表示されますか？</b><br>内蔵辞書622語にない単語は、意味を推測して表示しません。ハングルの分解とアルファベット読みは表示されるため、部品から読みを確認できます。詳しく学びたい人向けに、書籍『<a href="https://www.amazon.co.jp/dp/B0HSKHJCMD?tag=hpsite-22" target="_blank" rel="sponsored noopener">アルファベットで読むハングル — YellowPen式 韓国語入門</a>』と続編『<a href="https://www.amazon.co.jp/dp/B0HXCWQ6W2?tag=hpsite-22" target="_blank" rel="sponsored noopener">ハングルが読めたら次はこれ</a>』への導線もあります（PR）。</p>
+      <p><b>辞書にない単語の意味はどう表示されますか？</b><br>内蔵辞書711語にない単語は、意味を推測して表示しません。ハングルの分解とアルファベット読みは表示されるため、部品から読みを確認できます。詳しく学びたい人向けに、書籍『<a href="https://www.amazon.co.jp/dp/B0HSKHJCMD?tag=hpsite-22" target="_blank" rel="sponsored noopener">アルファベットで読むハングル — YellowPen式 韓国語入門</a>』と続編『<a href="https://www.amazon.co.jp/dp/B0HXCWQ6W2?tag=hpsite-22" target="_blank" rel="sponsored noopener">ハングルが読めたら次はこれ</a>』への導線もあります（PR）。</p>
     </details>
   </section>
 </div>
